@@ -57,6 +57,9 @@
       main.querySelectorAll('script').forEach(node => node.remove());
       for (const child of main.childNodes) section.append(document.importNode(child, true));
       host.replaceChildren(section);
+      import('/december-story.js').then(({mountDecemberStory}) => {
+        if (section.isConnected) return mountDecemberStory(section, lang);
+      }).catch(error => console.warn('MOVE&TRY December story module', error));
       host.removeAttribute('aria-live');
       const sc = section.querySelector('.dec-path-scroll');
       if (sc) requestAnimationFrame(() => {
