@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Otkrij aktivnosti za djecu i iskustva koja možete isprobati zajedno.">
+  <meta name="description" content="MOVE&amp;TRY KIDS – prostor za djecu, mlade i roditelje. Otkrij aktivnosti, nove interese, priče i projekte za učenje, stvaranje i istraživanje.">
   <title>MOVE&amp;TRY KIDS</title>
 
   <link rel="stylesheet" href="/consent.css">
@@ -66,7 +66,28 @@
     }
 
     .intro { max-width: 700px; padding: clamp(32px, 6vw, 80px) 0 30px; }
-    .intro p { max-width: 44ch; margin-bottom: 0; }
+    .intro p { max-width: 62ch; margin-bottom: 0; }
+    .intro .audience {
+      margin: 0 0 12px;
+      color: #a34b17;
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .intro .intro-note { font-size: .95rem; }
+    .content-section > p { max-width: 72ch; }
+    .content-section .content-label {
+      margin: 12px 0 4px;
+      color: #a34b17;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+    }
+    .content-section h3 { margin: 16px 0 4px; font-size: 1.08rem; }
+    .content-section h3 + p { margin-top: 0; }
+    .safety-note { border-left: 3px solid var(--accent); padding-left: 16px; }
+    .safety-note p { max-width: 72ch; }
 
     h1, h2 {
       margin: 0 0 12px;
@@ -172,6 +193,9 @@
     <nav class="kids-nav" aria-label="KIDS izbornik">
       <a href="#otkrij">Otkrij</a>
       <a href="#gdje-probati">Gdje probati</a>
+      <a href="#price">Priče</a>
+      <a href="#projekti">Projekti</a>
+      <a href="#za-roditelje">Za roditelje</a>
     </nav>
 
     <a class="parent-site" href="/hr/">MOVE&amp;TRY <span aria-hidden="true">↗</span></a>
@@ -179,8 +203,10 @@
 
   <main>
     <section class="intro" id="otkrij" aria-labelledby="naslov">
-      <h1 id="naslov">Što ćemo isprobati?</h1>
-      <p>Otkrij aktivnosti za djecu i iskustva koja možete isprobati zajedno.</p>
+      <p class="audience">Za djecu, mlade i roditelje</p>
+      <h1 id="naslov">Toliko toga još možeš otkriti.</h1>
+      <p>Otkrij što te zanima, nauči nešto novo, razvijaj svoje ideje i isprobaj različita iskustva. Ne moraš unaprijed znati u čemu si dobar ili dobra.</p>
+      <p class="intro-note">Ovdje možeš istraživati samostalno, s prijateljima ili uz obitelj. Sadržaji su namijenjeni djeci i mladima različite dobi, kao i roditeljima koji ih prate na tom putu. <a href="#sigurnost">O sigurnom istraživanju</a>.</p>
     </section>
 
     <section class="category-grid" aria-label="Kategorije">
@@ -189,7 +215,7 @@
           <span class="category-image"><img src="./assets/images/move.png" width="490" height="448" alt=""></span>
           <span class="category-name">MOVE <span aria-hidden="true">⌄</span></span>
         </summary>
-        <p>Kretanje, igra i sport. Od prvog treninga do obiteljske vožnje biciklom.</p>
+        <p>Kretanje, igra, ples i sport. Otkrij aktivnosti koje ti odgovaraju, od prvog treninga do novih sportskih izazova, bez pritiska natjecanja.</p>
       </details>
 
       <details class="category">
@@ -197,7 +223,7 @@
           <span class="category-image"><img src="./assets/images/learn.png" width="490" height="448" alt=""></span>
           <span class="category-name">LEARN <span aria-hidden="true">⌄</span></span>
         </summary>
-        <p>Pokusi, radionice i nove vještine koje djeca mogu učiti kroz igru.</p>
+        <p>Znanost, tehnologija, jezici, pokusi i životne vještine. Uči kroz igru, praktične zadatke i istraživanje onoga što te zanima.</p>
       </details>
 
       <details class="category">
@@ -205,7 +231,7 @@
           <span class="category-image"><img src="./assets/images/create.png" width="490" height="448" alt=""></span>
           <span class="category-name">CREATE <span aria-hidden="true">⌄</span></span>
         </summary>
-        <p>Crtanje, glazba, keramika i stvaranje vlastitim rukama.</p>
+        <p>Crtanje, glazba, pisanje, fotografija, dizajn i stvaranje vlastitim rukama. Pronađi svoj način izražavanja.</p>
       </details>
 
       <details class="category">
@@ -213,7 +239,7 @@
           <span class="category-image"><img src="./assets/images/explore.png" width="490" height="448" alt=""></span>
           <span class="category-name">EXPLORE <span aria-hidden="true">⌄</span></span>
         </summary>
-        <p>Mjesta za posjet i ideje za obiteljske izlete, od muzeja do poučnih staza.</p>
+        <p>Priroda, kultura, muzeji, izleti i nepoznata mjesta. Istražuj svijet oko sebe samostalno kada je to primjereno tvojoj dobi ili zajedno s drugima.</p>
       </details>
 
       <details class="category">
@@ -221,7 +247,7 @@
           <span class="category-image"><img src="./assets/images/dare.png" width="490" height="448" alt=""></span>
           <span class="category-name">DARE <span aria-hidden="true">⌄</span></span>
         </summary>
-        <p>Novi izazovi koje dijete može isprobati svojim tempom.</p>
+        <p>Prvi pokušaji, javni nastup, nove vještine i vlastite inicijative. Isprobaj sigurne izazove svojim tempom, uz podršku kada ti je potrebna.</p>
       </details>
 
       <details class="category">
@@ -229,12 +255,20 @@
           <span class="category-image"><img src="./assets/images/care.png" width="490" height="448" alt=""></span>
           <span class="category-name">CARE <span aria-hidden="true">⌄</span></span>
         </summary>
-        <p>Emocije, odnosi i briga o sebi. Teme za djecu i roditelje.</p>
+        <p>Emocije, odnosi, samopouzdanje i briga o sebi i drugima. Saznaj više o odrastanju, svojim granicama i tome gdje možeš potražiti podršku.</p>
       </details>
     </section>
 
+    <section class="content-section" id="gdje-probati" aria-labelledby="gdje-probati-naslov">
+      <h2 id="gdje-probati-naslov">Gdje probati</h2>
+      <p>Ovdje ćemo predstavljati mjesta, radionice, klubove i programe za djecu i mlade. Uz pojedine aktivnosti navodit ćemo preporučenu dob, uvjete sudjelovanja i podatke organizatora kada su dostupni.</p>
+      <p>Ponuda aktivnosti je u pripremi.</p>
+    </section>
+
     <section class="content-section" aria-labelledby="price">
-      <h2 id="price">Priče za male istraživače</h2>
+      <h2 id="price">Priče</h2>
+      <p>Priče, iskustva i edukativni sadržaji o učenju, odrastanju, znatiželji i različitim interesima. Za mlađe čitatelje, mlade i roditelje.</p>
+      <p class="content-label">Za mlađu djecu · Priča za samostalno ili zajedničko čitanje</p>
 
       <details class="story">
         <summary>Avionić koji je stalno skretao</summary>
@@ -250,9 +284,29 @@
       </details>
     </section>
 
-    <section class="content-section" id="gdje-probati" aria-labelledby="gdje-probati-naslov">
-      <h2 id="gdje-probati-naslov">Gdje probati</h2>
-      <p>Ovdje ćeš pronaći mjesta, radionice i programe koje možete isprobati.</p>
+    <section class="content-section" id="projekti" aria-labelledby="projekti-naslov">
+      <h2 id="projekti-naslov">Projekti</h2>
+      <p>Prostor za ideje koje pretvaramo u stvarna iskustva. Želimo razvijati edukativne, kreativne i društveno korisne projekte s djecom i mladima, u suradnji s roditeljima, školama, vrtićima, udrugama i stručnjacima.</p>
+      <p class="content-label">U razvoju</p>
+      <h3>Učenje kroz iskustvo</h3>
+      <p>Praktični zadaci i aktivnosti kroz koje možeš otkrivati različite interese i razvijati nove vještine.</p>
+      <h3>Ideje mladih</h3>
+      <p>Želimo otvoriti prostor za sudjelovanje mladih u osmišljavanju projekata i sadržaja, uz primjerenu podršku i zaštitu privatnosti. Način sudjelovanja definirat ćemo prije pokretanja programa.</p>
+    </section>
+
+    <section class="content-section" id="za-roditelje" aria-labelledby="roditelji-naslov">
+      <h2 id="roditelji-naslov">Za roditelje</h2>
+      <p>Podrška u otkrivanju dječjih interesa, odrastanju i razvoju samostalnosti. Ovdje ćemo razvijati stručne sadržaje, ideje za zajedničko vrijeme i informacije o aktivnostima prilagođenima različitoj dobi.</p>
+      <p>Prije prijave na aktivnost provjerite uvjete, dobnu skupinu i pravila sigurnosti kod organizatora.</p>
+    </section>
+
+    <section class="content-section" id="sigurnost" aria-labelledby="sigurnost-naslov">
+      <h2 id="sigurnost-naslov">Sigurno istraživanje</h2>
+      <div class="safety-note">
+        <p>Želimo graditi odgovoran i pristupačan digitalni prostor u kojem djeca i mladi mogu istraživati bez pritiska. Za čitanje ove stranice nije potreban korisnički račun, a na njoj nema javnih profila, komentara ni privatnih poruka između korisnika.</p>
+        <p>Ne dijeli svoju adresu, broj telefona, školu ili druge osobne podatke s nepoznatim osobama. Prije odlaska na aktivnost ili kontakta s nepoznatim organizatorom razgovaraj s roditeljem, skrbnikom ili drugom odraslom osobom kojoj vjeruješ.</p>
+        <p>Ako te nešto zabrine ili ti je teško, obrati se odrasloj osobi kojoj vjeruješ ili odgovarajućem stručnjaku. Sadržaj ove platforme nije zamjena za stručnu pomoć.</p>
+      </div>
     </section>
   </main>
 </body>
