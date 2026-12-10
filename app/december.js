@@ -56,6 +56,7 @@
       // Only import the public content, never its header, menu, footer or scripts.
       main.querySelectorAll('script').forEach(node => node.remove());
       for (const child of main.childNodes) section.append(document.importNode(child, true));
+      section.querySelectorAll('a[href^="/hr/experience/"]').forEach(a => { const url = new URL(a.href, location.origin); a.href = url.pathname.endsWith('one-different-kind-of-day.html') ? '/app/experience/?event=one-different-kind-of-day' + url.hash : '/app/experience/'; });
       host.replaceChildren(section);
       import('/december-story.js').then(({mountDecemberStory}) => {
         if (section.isConnected) return mountDecemberStory(section, lang);
