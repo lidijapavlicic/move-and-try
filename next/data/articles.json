@@ -1,0 +1,23 @@
+[
+  {
+    "id": "why-we-see-our-breath",
+    "rubric": "curiosity",
+    "title": "Zašto zimi možemo vidjeti svoj dah?",
+    "description": "Mali bijeli oblak koji se pojavi kad izdahnemo na hladnom zraku krije zanimljivu znanstvenu tajnu.",
+    "topic": "Znanost oko nas",
+    "ageMin": 6,
+    "ageMax": 12,
+    "minutes": 2,
+    "author": "MOVE&TRY Editorial",
+    "published": "2026-12-10",
+    "image": "/next/assets/images/winter-breath.webp",
+    "url": "/next/read/why-we-see-our-breath.html",
+    "keywords": [
+      "zima",
+      "dah",
+      "kondenzacija",
+      "oblaci",
+      "voda"
+    ]
+  }
+]
