@@ -1,0 +1,59 @@
+/* Experience responsive layout — shared by web and app. */
+.wrap,.wrap *{min-width:0}
+.wrap{width:min(1180px,calc(100% - 64px));overflow-wrap:break-word}
+img,svg{max-width:100%}
+.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.event{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.hero h1,.section h2,.copy h3,.chapter-title h3{overflow-wrap:anywhere}
+.terms a[href^="mailto:"]{overflow-wrap:anywhere}
+.button{min-height:44px;max-width:100%;white-space:normal;text-align:center;justify-content:center}
+.hero-actions,.event-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.event-actions .button.secondary{margin:0}
+.header,.footer,body>header,body>footer{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+@media(max-width:900px){
+.wrap{width:calc(100% - 40px)}
+.hero-grid,.event,.intro-grid,.schedule,.host,.registration,.audience,.chapter{grid-template-columns:minmax(0,1fr)}
+.hero{padding:30px 0 34px}
+.hero h1{font-size:clamp(2.35rem,8.5vw,4.2rem);line-height:1.08;letter-spacing:-.04em;margin:12px 0 16px}
+.hero p:last-child,.hero .lead{font-size:1rem}
+.hero-art{aspect-ratio:auto;min-height:215px;padding:22px;gap:30px}
+.art-bottom{font-size:clamp(2rem,7vw,3rem)}
+.art{min-height:215px;padding:22px;gap:24px}
+.art .big{font-size:clamp(2rem,7vw,3rem)}
+.section{padding:32px 0}
+.section h2{font-size:clamp(1.85rem,6.8vw,3rem);margin-bottom:18px}
+.copy{padding:22px}
+.copy h3{font-size:clamp(1.9rem,7.5vw,3rem)}
+.chapter-title{min-height:0;padding:20px;gap:10px}
+.chapter-title h3{margin:0 0 8px}
+.chapter-copy{padding:20px}
+.chapter-num,.included .num{display:none}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px 0}
+.fact strong{font-size:clamp(1.04rem,4.1vw,1.4rem)}
+.jump{gap:4px 14px;padding:12px 0}
+.jump a{display:inline-flex;align-items:center;min-height:44px}
+.time-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:15px 0}
+.time-row p,.time-row time,.time-row strong{font-size:.94rem}
+.included{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.included article{padding:16px}
+.host-art{min-height:180px;padding:22px}
+.price-card{padding:24px}
+.price-card .split strong{flex-shrink:0}
+.quote{padding-top:22px}
+.closing{padding:35px 0}
+.experience-back{min-height:44px;display:inline-flex;align-items:center;margin-bottom:8px}
+}
+@media(max-width:480px){
+.wrap{width:calc(100% - 32px)}
+header .wrap{gap:10px}
+header img,.brand img{width:min(175px,55vw)}
+.hero h1{font-size:clamp(2.15rem,9vw,2.8rem)}
+.signature{font-size:.72rem;letter-spacing:.11em}
+.hero-actions,.event-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.hero-actions .button,.event-actions .button,.terms .button{display:flex;width:100%;align-items:center;justify-content:center}
+.hero-actions .secondary-link{display:flex;align-items:center;justify-content:center;margin:0!important;min-height:44px}
+.included{grid-template-columns:minmax(0,1fr)}
+.included h3{margin:0 0 8px}
+.fact span{font-size:.66rem}
+.price-card .split{gap:8px}
+}
