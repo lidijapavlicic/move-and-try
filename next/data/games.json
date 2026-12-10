@@ -1,0 +1,13 @@
+[
+  {
+    "id": "paper-plane",
+    "rubric": "next",
+    "title": "Leti, aviončiću!",
+    "description": "Poleti među zvijezde, zaobiđi olujne oblake i osvoji tri razine svojim tempom.",
+    "topic": "Spretnost i logika",
+    "ageMin": 6,
+    "author": "MOVE&TRY NEXT",
+    "image": "/next/assets/images/paper-plane.svg",
+    "url": "/next/play/paper-plane.html"
+  }
+]
