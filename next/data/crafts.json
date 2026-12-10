@@ -1,0 +1,27 @@
+[
+  {
+    "id": "paper-plane",
+    "title": "Napravi svoj prvi aviončić",
+    "description": "Preuzmi predložak za ispis, savij ga korak po korak i isprobaj kako leti.",
+    "topic": "Papir i origami",
+    "ageMin": 6,
+    "minutes": "10–15",
+    "author": "MOVE&TRY NEXT",
+    "image": "/next/assets/images/paper-plane-craft.svg",
+    "url": "/next/create/paper-plane.html",
+    "downloads": [
+      {
+        "label": "Predložak u boji",
+        "file": "NEXT_avioncic_u_boji_v2.pdf"
+      },
+      {
+        "label": "Predložak za bojanje",
+        "file": "NEXT_avioncic_za_bojanje_v2.pdf"
+      },
+      {
+        "label": "Ilustrirane upute za savijanje",
+        "file": "NEXT_avioncic_upute_v2.pdf"
+      }
+    ]
+  }
+]
