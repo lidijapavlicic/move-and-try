@@ -120,6 +120,24 @@
 .dec-journal-art.dec-story-has-image svg{display:none}
 .dec-journal-art.dec-story-has-image span{position:absolute;bottom:12px;left:15px;padding:5px 12px;border-radius:4px;background:rgba(38,62,52,.9);font-size:22px}
 
+
+/* Featured December Experience — same visual as the event page. */
+.dec-experience-feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);background:#fffdf8;border:1px solid #d6d8cc;min-width:0}
+.dec-experience-art{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:space-between;padding:22px;background:#354331;color:#f6f1e4}
+.dec-experience-art svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.dec-experience-art .art-top{font:700 10px/1.5 Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.dec-experience-art .art-bottom{font:italic 32px/1.08 Georgia,serif}
+.dec-experience-copy{padding:clamp(22px,4vw,40px);align-self:center;min-width:0}
+.dec-experience-copy .dec-eyebrow{color:#536041}
+.dec-experience-copy h3{font-size:clamp(28px,3.8vw,44px);margin:9px 0 12px;color:#29352a}
+.dec-experience-copy p{max-width:620px}
+.dec-experience-meta{font-size:12px;font-weight:800;color:#536041}
+.dec-experience-copy .dec-cta{background:#536041}
+.dec-experience-copy .dec-cta:hover{background:#354331}
+@media(max-width:650px){.dec-experience-feature{grid-template-columns:minmax(0,1fr)}.dec-experience-art{aspect-ratio:4/3;max-height:300px}.dec-experience-copy{padding:22px}}
+.app-december .dec-experience-feature{grid-template-columns:minmax(0,1fr)}
+.app-december .dec-experience-art{aspect-ratio:4/3;max-height:300px}
+
 </style>
 </head>
 
@@ -295,6 +313,10 @@
 </div>
 <div class="dec-station"><div class="dec-date"><strong>19.</strong> PROSINCA 2026. · OSIJEK</div><article class="dec-event"><span class="dec-price">25 €</span><div class="dec-eyebrow">RADIONICA / DAR I JA</div><h3>Manifestiranje 2027.</h3><p class="dec-meta">Darija Klaričić Veg · 17:00–20:00 · Osijek</p><details class="dec-event-details"><summary>DETALJI I PRIJAVA <span aria-hidden="true">↗</span></summary><div class="dec-details-inner"><p>Iskustvena radionica koja spaja osobni osvrt na ciljeve za novu godinu, vođeno pisanje i upoznavanje s praksom ThetaHealinga, uz domjenak i zajedničko druženje.</p><p>Joga centar, Fakultetska 4, Tvrđa, Osijek<br>Broj sudionika je ograničen.</p><a class="dec-cta" href="https://vjemaki.hr/" target="_blank" rel="noopener noreferrer">PRIJAVE I PLAĆANJE ↗</a><p class="dec-disclaimer">ThetaHealing je alternativna duhovna praksa, a ne znanstveno potvrđena terapijska metoda.</p></div></details></article></div><div class="dec-station" id="december-20"><div class="dec-date"><strong>20.</strong> PROSINCA 2026. · ZAGREB</div><article class="dec-event"><span class="dec-price">80 €</span><div class="dec-eyebrow">MOVE&amp;TRY EXPERIENCE</div><h3>Jedan drugačiji đir.</h3><p class="dec-meta">14:00–19:00 · Zagreb</p><p>Šetnja gradom, nova poznanstva, pokret, ples i kreativnost uz autorsku radionicu Lucije Medved.</p><a class="dec-cta" href="/hr/experience/one-different-kind-of-day.html">OTKRIJ I PRIJAVI SE →</a></article></div><div class="dec-station dec-holiday"><div class="dec-date"><strong>25.</strong> PROSINCA 2026.</div><article class="dec-event dec-holiday-card"><div class="dec-eyebrow">BLAGDANSKI TRENUTAK</div><h3>Sretan Božić ✨</h3><p>Neka ti ovi blagdani donesu mir, toplinu i male trenutke koje ćeš pamtiti.</p></article></div></div></div></section>
 <aside class="dec-side" aria-labelledby="dec-stories"><div class="dec-sidehead" id="dec-stories">PRIČE UZ PUT</div><div class="dec-journal-scroll" tabindex="0" role="region" aria-label="Priče uz put"><article class="dec-journal" data-december-journal><div class="dec-journal-art"><svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 160"><g fill="none" opacity=".65" stroke="#c5ac7c" stroke-width="1"><path d="M-30 130Q60 20 155 0 M20 160Q80 48 180 0 M430 5Q310 70 280 165 M390 0Q290 65 250 165"/><path d="M22 100l-12-34m30 12L27 40m40 15L58 17m24 29L112 10m205 70l40-5m-51 26l-18-35m4 56l40-7m-50 30l-18-24"/></g><g class="dec-star" fill="#f3d9a1"><circle cx="52" cy="30" r="2"/><circle cx="342" cy="38" r="2"/><circle cx="310" cy="126" r="1.7"/><path d="M202 20v16m-8-8h16" stroke="#f3d9a1"/></g></svg><span>The Journal</span></div><div class="dec-sidecopy"><h3>Uskoro.</h3></div></article></div></aside>
+<section class="dec-experience-feature" id="dec-experience-feature" aria-labelledby="dec-experience-title">
+<div class="dec-experience-art"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#e0c49a" stroke-width="1.2" opacity=".65"><circle cx="200" cy="232" r="115"/><circle cx="200" cy="232" r="146" stroke-dasharray="2 8"/><path d="M-20 380C90 260 40 170 150 135S250 375 420 150" stroke-dasharray="4 7"/><path d="M200 86v292M54 232h292" opacity=".2"/><path d="M200 135C145 201 138 245 200 310C262 245 255 201 200 135Z M200 135C195 215 160 245 200 310C240 245 205 215 200 135Z"/><path d="M200 70v22m-11-11h22 M80 135v16m-8-8h16 M320 300v20m-10-10h20 M280 105v14m-7-7h14 M103 348v18m-9-9h18"/></g><circle cx="200" cy="232" r="4" fill="#e0c49a"/></svg><span class="art-top">Zimsko iskustvo za žene</span><span class="art-bottom">Poveži se.<br>Osjeti.<br>Stvaraj.</span></div>
+<div class="dec-experience-copy"><p class="dec-eyebrow">POSEBNO PROSINAČKO ISKUSTVO · MOVE&amp;TRY EXPERIENCE</p><h3 id="dec-experience-title">Jedan drugačiji đir.</h3><p class="dec-experience-meta">20. prosinca 2026. · Zagreb · 14–19 h · 80 €</p><p>Pet sati za izlazak iz rutine, nova poznanstva i blagdanski duh Zagreba. Pridruži nam se u šetnji, autorskoj radionici pokreta i plesa Lucije Medved te kreativnom laboratoriju.</p><a class="dec-cta" href="/hr/experience/one-different-kind-of-day.html">OTKRIJ I PRIJAVI SE →</a></div>
+</section>
 <section class="dec-note"><div class="dec-sidehead">JOŠ STIŽE</div><div class="dec-eyebrow">U PRIPREMI</div><h3>Još zimskih susreta.</h3><p>Program nadopunjujemo čim dogovorimo nove termine.</p></section>
 <section class="dec-contact"><div class="dec-eyebrow">BUDI DIO PRIČE</div><h3>Imaš ideju za prosinac?</h3><p>Organiziraš radionicu, druženje ili želiš zajedno osmisliti nešto novo?</p><a href="mailto:hello@moveandtry.com">JAVI MI SE →</a><a href="https://www.instagram.com/moveandtry/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></section></div>
 <section class="dec-closing"><h2>Mali trenuci. Velike uspomene.</h2><p>MOVE&amp;TRY · Ne moraš biti dobar u tome. Samo trebaš probati.</p></section></main>
