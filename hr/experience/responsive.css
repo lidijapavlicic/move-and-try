@@ -127,3 +127,14 @@ body.experience-site{--paper:#F7F6F2;--ink:#111111;--olive:#6F7967;--deep:#1f2a1
 .experience-site .mobile-menu{overflow-y:auto}
 @media(min-width:769px){.site-header .desktop-nav{gap:clamp(12px,2vw,30px)}}
 @media(max-width:768px){.experience-site .site-header{padding:0 20px;min-height:72px}.experience-site .site-logo img{height:43px}.experience-site .hero{padding:28px 0 32px}.experience-site .hero h1{font-size:clamp(2rem,7vw,3rem)}}
+
+/* Preserve Experience's original warm olive identity inside shared platform chrome. */
+.experience-site main.wrap{--ink:#29352a;--olive:#536041;--deep:#354331;--line:#d6d8cc;--muted:#62695b;--white:#fffdf8;--cream:#eee9dc;color:var(--ink)}
+.experience-site .art,.experience-site .hero-art,.experience-site .price-card,.experience-site .chapter:nth-child(2) .chapter-title{background:#354331}
+.experience-site .chapter-title,.experience-site .host-art,.experience-site .audience ul{background:#e4e8db}
+.experience-site .chapter:nth-child(3) .chapter-title{background:#eae0cf}
+.experience-site .notice{background:#e8e8de}
+.experience-site .button{background:#536041;border-radius:28px}
+.experience-site .button:hover{background:#354331}
+.experience-site .button.secondary{color:#536041;border-color:#536041;background:transparent}
+.experience-site .button.secondary:hover{background:#e4e8db}
