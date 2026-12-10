@@ -10,7 +10,7 @@ slot.innerHTML='<section class="mt-exp-promo" aria-label="Aktualno MOVE&amp;TRY 
 slot.hidden=false;
 }
 window.MoveTryExperiencePromo={mount};
-function refresh(){if(location.pathname==='/hr/'||location.pathname==='/hr/index.html')mount();const view=document.getElementById('view');if(view)mount(view,document.documentElement.lang,true);}
+function refresh(){if(document.getElementById('mt-experience-promo'))mount();const view=document.getElementById('view');if(view)mount(view,document.documentElement.lang,true);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 })();
