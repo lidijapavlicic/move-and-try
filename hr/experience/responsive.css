@@ -1,3 +1,5 @@
+/* Match the main MOVE&TRY platform scale without importing its layout rules. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap');
 /* Experience responsive layout — shared by web and app. */
 .wrap,.wrap *{min-width:0}
 .wrap{width:min(1180px,calc(100% - 64px));overflow-wrap:break-word}
@@ -56,4 +58,52 @@ header img,.brand img{width:min(175px,55vw)}
 .included h3{margin:0 0 8px}
 .fact span{font-size:.66rem}
 .price-card .split{gap:8px}
+}
+
+/* Platform-aligned typography and spacing — applies to web and shared app view. */
+body{font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+.wrap{width:min(1040px,calc(100% - 60px))}
+body>header,.header{padding:10px 0}
+header img,.brand img{width:auto;height:52px;max-width:100%;object-fit:contain}
+header .wrap{min-height:52px;flex-wrap:wrap}
+.brand span{margin:2px 0 0;font-size:10px}
+.hero{padding:42px 0 44px}
+.hero h1{font-size:clamp(2.4rem,4.5vw,4rem);line-height:1.08;letter-spacing:-.025em;max-width:760px;margin:12px 0 18px;overflow-wrap:normal}
+.hero p:last-child,.hero .lead{font-size:17px;line-height:1.65;max-width:680px}
+.hero-grid{gap:36px}
+.hero-art{aspect-ratio:4/4;min-height:250px;padding:24px}
+.art-bottom,.art .big{font-size:2.5rem}
+.section{padding:40px 0}
+.section h2{font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.15;margin:8px 0 20px;letter-spacing:-.02em}
+.copy{padding:26px}
+.copy h3{font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;margin:10px 0 14px}
+.art{min-height:250px;padding:24px}
+.chapter-title{min-height:170px;padding:22px}
+.chapter-copy{padding:24px}
+.chapter-num{font-size:2.5rem}
+.host-art{min-height:200px}
+.host h3{font-size:1.9rem}
+.price{font-size:3rem}
+.closing{padding:36px 0}
+.closing h2{font-size:clamp(1.9rem,3.2vw,2.6rem)}
+.experience-home{font-size:12px;font-weight:700;color:var(--olive);text-decoration:none;white-space:normal}
+.experience-home:hover{text-decoration:underline}
+.experience-home:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+@media(max-width:900px){
+.wrap{width:calc(100% - 40px)}
+.hero{padding:28px 0 32px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.2rem)}
+.hero-grid{gap:24px}
+.hero-art{aspect-ratio:auto;min-height:215px}
+.section{padding:30px 0}
+.chapter-title{min-height:0}
+}
+@media(max-width:480px){
+.wrap{width:calc(100% - 32px)}
+header img,.brand img{height:43px;width:auto;max-width:46vw}
+.hero h1{font-size:clamp(2rem,8vw,2.5rem)}
+.hero p:last-child,.hero .lead{font-size:16px}
+.copy,.chapter-copy{padding:20px}
+.experience-home{font-size:11px}
 }
