@@ -15,11 +15,69 @@
 @media(max-width:430px){.included{grid-template-columns:1fr}.time-row{grid-template-columns:100px 1fr;gap:10px}.header-tag{font-size:.61rem}.hero-art{padding:22px}.jump{gap:10px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .intention{border-top:1px solid var(--line);padding-top:15px;margin-top:22px!important;font-size:.9rem}.audience{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.audience ul{margin:0;padding:24px 24px 24px 42px;background:#e4e8db}.audience li{padding:5px 0}.atmosphere{margin-top:20px;color:var(--muted)}.host-art{min-height:290px}.experience-back{display:inline-block;margin-bottom:16px;font-size:.8rem;color:var(--olive)}@media(max-width:780px){.audience{grid-template-columns:1fr;gap:12px}.host-art{min-height:220px}}</style>
-<link rel="stylesheet" href="/hr/experience/responsive.css?v=1">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/hr/experience/responsive.css?v=3">
 </head>
-<body>
+<body class="experience-site">
 
-<header class="header"><div class="wrap header-inner"><div class="brand"><a href="/hr/" aria-label="MOVE&amp;TRY početna"><img src="/images/move-and-try-logo.png" alt="MOVE&amp;TRY"></a><span>EXPERIENCE</span></div></div></header>
+<header class="site-header">
+    <a href="/hr/" class="site-logo" aria-label="Move & Try početna">
+      <img src="/images/move-and-try-logo.png" alt="Move & Try">
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="/hr/#find-your-try">OTKRIJ</a>
+      <a href="/hr/#be-part-of-it">BUDI DIO PRIČE</a>
+      <a href="/hr/#where-to-try">GDJE PROBATI</a>
+      <a href="/hr/#move-try-app">APP</a>
+      <a href="/hr/experience/">EXPERIENCE</a>
+      <a href="/hr/journal.html">THE JOURNAL</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/hr/behind-move-and-try.html" class="header-behind-link">
+        IZA MOVE & TRY
+      </a>
+
+      <div class="header-language">
+        <a href="/" onclick="setLanguage('en')">EN</a>
+        <span>|</span>
+        <span class="language-active">HR</span>
+      </div>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Otvori izbornik"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header><div class="mobile-menu">
+    <nav>
+      <a href="/hr/#find-your-try">OTKRIJ</a>
+      <a href="/hr/#be-part-of-it">BUDI DIO PRIČE</a>
+      <a href="/hr/#where-to-try">GDJE PROBATI</a>
+      <a href="/hr/#move-try-app">APP</a>
+      <a href="/hr/experience/">EXPERIENCE</a>
+      <a href="/hr/journal.html">THE JOURNAL</a>
+      <a href="/hr/behind-move-and-try.html">IZA MOVE & TRY</a>
+      <button
+        type="button"
+        class="mobile-privacy-link"
+        onclick="window.MoveTryConsent?.openSettings(this)"
+      >
+        POSTAVKE PRIVATNOSTI
+      </button>
+    </nav>
+
+    <div class="mobile-menu-language">
+      <a href="/" onclick="setLanguage('en')">EN</a>
+      <span>|</span>
+      <span class="language-active">HR</span>
+    </div>
+  </div>
 <main class="wrap">
 <section class="hero"><a class="experience-back" href="./">← Sva Experience događanja</a><div class="hero-grid"><div><p class="eyebrow">MOVE&amp;TRY EXPERIENCE</p><h1>Jedan drugačiji <em>đir.</em></h1><p class="lead">Jedno prosinačko poslijepodne, tri različita iskustva. Izađi iz rutine, upoznaj nove ljude i isprobaj nešto drugačije.</p><p class="signature">CONNECT · FEEL · CREATE</p><div class="hero-actions"><a class="button" href="#prijave">Prijavi se →</a><a class="secondary-link" href="#program" style="font-size:.85rem">Otkrij iskustvo ↓</a></div></div>
 <div class="hero-art"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#e0c49a" stroke-width="1.2" opacity=".65"><circle cx="200" cy="232" r="115"/><circle cx="200" cy="232" r="146" stroke-dasharray="2 8"/><path d="M-20 380C90 260 40 170 150 135S250 375 420 150" stroke-dasharray="4 7"/><path d="M200 86v292M54 232h292" opacity=".2"/><path d="M200 135C145 201 138 245 200 310C262 245 255 201 200 135Z M200 135C195 215 160 245 200 310C240 245 205 215 200 135Z"/><path d="M200 70v22m-11-11h22 M80 135v16m-8-8h16 M320 300v20m-10-10h20 M280 105v14m-7-7h14 M103 348v18m-9-9h18"/></g><circle cx="200" cy="232" r="4" fill="#e0c49a"/></svg><span class="art-top">Zimsko iskustvo za žene</span><span class="art-bottom">Poveži se.<br>Osjeti.<br>Stvaraj.</span></div></div></section>
@@ -37,5 +95,25 @@
 <section class="section" id="voditeljica"><p class="eyebrow">Ljudi iza iskustva</p><h2>Upoznaj voditeljicu.</h2><div class="host"><div class="host-art"><span class="eyebrow">Gostujuća voditeljica</span><span>Lucija<br>Medved</span></div><div><p class="eyebrow">Autorski program</p><h3>Lucija Medved</h3><p>Lucija je autorica i voditeljica radionice pokreta, plesa i kreativnog izražavanja. Kroz svoj autorski program na ovom iskustvu povezuje dah, intuitivni pokret, glas i zajedničko stvaranje.</p></div></div></section>
 <section class="section" id="prijave"><p class="eyebrow">Sudjelovanje</p><h2>Rezerviraj svoje mjesto.</h2><div class="registration"><div class="price-card"><p class="eyebrow">Cjelokupno iskustvo</p><div class="price">80 €</div><p>Po sudionici · pet sati aktivnosti</p><div class="split"><span>Rezervacija mjesta</span><strong>20 €</strong></div><div class="split"><span>Preostali iznos prije događanja</span><strong>60 €</strong></div><p>Plaćanje unaprijed putem Revoluta ili bankovnom uplatom. Podatke za uplatu šaljemo e-mailom.</p></div><div class="terms"><h3>Kako se prijaviti?</h3><ol><li>Pošalji nam e-mail s imenom i prezimenom.</li><li>Javit ćemo ti se s informacijama o dostupnosti mjesta, uvjetima sudjelovanja i uputama za uplatu.</li><li>Rezervacija se potvrđuje nakon evidentirane uplate.</li></ol><p>Broj mjesta je ograničen. Ako organizator otkaže događanje, vraća se cijeli uplaćeni iznos.</p><a class="button" href="mailto:hello@moveandtry.com?subject=Prijava%20%E2%80%93%20Jedan%20druga%C4%8Diji%20%C4%91ir">Prijavi se e-mailom →</a><p style="margin-top:14px">Prijave i informacije: <a href="mailto:hello@moveandtry.com">hello@moveandtry.com</a></p><p class="fine">Slanje e-maila ne obvezuje na uplatu. Pričekaj potvrdu dostupnosti, konačne uvjete sudjelovanja i upute za uplatu.</p></div></div></section>
 <section class="closing"><p class="eyebrow">MOVE&amp;TRY EXPERIENCE</p><h2>Poveži se. Osjeti. Stvaraj.</h2><p>MOVE&amp;TRY Experience je format suorganizacije pojedinačnih događanja s vanjskim suradnicima.</p><p>U ovom izdanju iskustvo stvaramo u suradnji s Lucijom Medved, autoricom i voditeljicom radionice pokreta, plesa i kreativnog izražavanja.</p></section>
-</main><footer class="footer">MOVE&amp;TRY Experience · 2026.</footer>
-</body></html>
+</main><footer class="site-footer">
+    <p>MOVE & TRY</p>
+
+    <p class="footer-tagline">
+      Ne moraš biti dobar u tome.
+      Samo trebaš probati.
+    </p>
+
+    <a href="mailto:hello@moveandtry.com">
+      hello@moveandtry.com
+    </a>
+
+    <a
+      class="footer-instagram-link"
+      href="https://www.instagram.com/moveandtry/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Instagram · @moveandtry
+    </a>
+  </footer>
+<script src="/script.js"></script><script src="/consent.js" defer></script></body></html>
