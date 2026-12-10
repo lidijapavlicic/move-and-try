@@ -14,7 +14,7 @@ async function load(){
   const styles=doc.querySelector('head style');
   if(!main||!styles)throw Error('Missing Experience content');
   const style=document.createElement('style');style.textContent=styles.textContent;document.head.append(style);
-  const link=document.createElement('link');link.rel='stylesheet';link.href='/hr/experience/responsive.css?v=4';document.head.append(link);
+  const link=document.createElement('link');link.rel='stylesheet';link.href='/hr/experience/responsive.css?v=6';document.head.append(link);
   const fragment=document.createDocumentFragment();
   for(const node of doc.body.children){
    if(node.tagName!=='MAIN')continue;
