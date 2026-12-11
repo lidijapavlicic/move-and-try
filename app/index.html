@@ -390,17 +390,21 @@
 
     /* EXPERIENCE ENTRY — EXPLORE */
     .explore-experience-entry {
-      margin: 0 0 20px;
-      padding: 14px 17px;
-      min-height: 60px;
-      background: var(--green);
-      color: #fff;
-      border: 1px solid var(--green);
-      text-decoration: none;
+      position:relative;display:grid;grid-template-columns: minmax(0,1fr) 92px;
+      gap:10px;overflow:hidden;margin:0 0 24px;padding:21px;
+      background:#263524;color:#f7f6f2;border:1px solid #263524;
+      border-radius:15px;text-decoration:none;isolation:isolate;
     }
-    .explore-experience-entry strong { color: #fff; font-size: 12px; letter-spacing: .06em; }
-    .explore-experience-entry small { color: #f0f2ed; margin-top: 4px; }
-    .explore-experience-entry > span:last-child { font-size: 18px; }
+    .experience-entry-kicker{display:block;color:#ced7c4;font-size:9px;font-weight:800;letter-spacing:.15em}
+    .experience-entry-title{display:block;margin:6px 0;font:400 31px/1.05 "DM Serif Display",Georgia,serif}
+    .experience-entry-copy{display:block;font-size:12px;line-height:1.55;color:#e0e5d9}
+    .experience-entry-cta{display:inline-flex;align-items:center;gap:12px;padding:9px 13px;margin-top:15px;background:#f3f0e7;color:#263524;border-radius:7px;font-size:10px;font-weight:800;letter-spacing:.035em}
+    .experience-entry-art{align-self:center;justify-self:center;width:92px;height:110px;opacity:.85}
+    .app-experience-screen{padding:10px 22px 34px;min-width:0}
+    .app-experience-up{display:inline-flex;align-items:center;min-height:44px;background:transparent;border:0;color:#536041;font-size:11px;font-weight:800;padding:6px 0;margin:0 0 12px}
+    .app-experience-message{font-size:13px;color:var(--muted);padding:16px 0}
+    @media(max-width:350px){.explore-experience-entry{grid-template-columns:minmax(0,1fr) 62px;padding:16px}.experience-entry-art{width:62px;height:80px}}
+    @media(hover:hover){.explore-experience-entry:hover .experience-entry-cta{background:#dce4d4}}
 
     /* SURPRISE ME — EXPLORE */
 
@@ -1601,6 +1605,7 @@
   <link rel="stylesheet" href="/hr/experience/promotion.css?v=1">
   <script src="/hr/experience/promotion.js?v=2"></script>
   <script src="/app/december.js?v=2"></script>
+  <script src="/app/experience/screen.js?v=1"></script>
   <script>
     if (!window.MT_BROWSER_MODE) (() => {
       'use strict';
@@ -1936,6 +1941,8 @@
           : 'hr';
 
       let activeTab = 'home';
+      let experienceEvent = '';
+      let experienceHash = '';
 
       let journalFilter = 'all';
       let journalColumn = 'all';
@@ -2128,7 +2135,7 @@
             ${categoryCards()}
           </section>
 
-          ${language === 'hr' ? `<div data-experience-promo hidden></div><section class="section"><div class="eyebrow">MOVE&TRY EXPERIENCE</div><h2>Znatiželju pretvaramo u iskustvo.</h2><a class="feature" href="/app/experience/"><span><strong>Otkrij Experience</strong><small>Događanja, radionice i susreti.</small></span><span aria-hidden="true">↗</span></a></section>` : ''}
+          ${language === 'hr' ? `<div data-experience-promo hidden></div>` : ''}
           <section class="section journal-section">
             <div class="eyebrow">
               MOVE&TRY STORIES
@@ -2180,9 +2187,16 @@
             </p>
 
             ${language === 'hr' ? `
-              <a class="feature explore-experience-entry" href="/app/experience/">
-                <span><strong>MOVE&amp;TRY EXPERIENCE</strong><small>Otkrij događanja, radionice i susrete.</small></span>
-                <span aria-hidden="true">↗</span>
+              <a class="explore-experience-entry" href="/app/?tab=experience" data-open-tab="experience">
+                <span>
+                  <span class="experience-entry-kicker">MOVE&amp;TRY · ISKUSTVA UŽIVO</span>
+                  <strong class="experience-entry-title">Experience</strong>
+                  <span class="experience-entry-copy">Događanja, radionice i susreti.</span>
+                  <span class="experience-entry-cta">OTKRIJ ISKUSTVA <span aria-hidden="true">→</span></span>
+                </span>
+                <svg class="experience-entry-art" viewBox="0 0 100 120" fill="none" aria-hidden="true">
+                  <g stroke="#d9c8a4" stroke-width=".8"><circle cx="50" cy="60" r="36"/><circle cx="50" cy="60" r="45" stroke-dasharray="1 5"/><path d="M50 24Q14 60 50 96Q86 60 50 24Z M50 24Q38 60 50 96Q62 60 50 24Z M50 10v100M5 60h90" opacity=".8"/><path d="M10 100C30 26 65 100 90 18" stroke-dasharray="3 5"/><path d="M80 10v12m-6-6h12M16 28v8m-4-4h8"/></g><circle cx="50" cy="60" r="2" fill="#d9c8a4"/>
+                </svg>
               </a>
             ` : ''}
 
@@ -3017,7 +3031,8 @@
           where: renderWhere,
           journal: renderJournal,
           saved: renderSaved,
-          december: () => window.MoveTryDecember.render(language)
+          december: () => window.MoveTryDecember.render(language),
+          experience: () => window.MoveTryExperience.render()
         };
 
         view.innerHTML =
@@ -3029,11 +3044,12 @@
         window.MoveTryWorkshops?.mount(view);
         window.MoveTryExperiencePromo?.mount(view, language, true);
         if (activeTab === "december") window.MoveTryDecember.mount(view, language);
+        if (activeTab === "experience") window.MoveTryExperience.mount(view, experienceEvent, experienceHash, openExperience, () => setTab("explore"));
 
         navButtons.forEach(button => {
           if (
             button.dataset.tab ===
-            (activeTab === "december" ? "home" : activeTab)
+            (activeTab === "december" ? "home" : activeTab === "experience" ? "explore" : activeTab)
           ) {
             button.setAttribute(
               'aria-current',
@@ -3050,8 +3066,17 @@
           language;
       }
 
+      function openExperience(event = '', hash = '') {
+        if (language !== 'hr') return;
+        experienceEvent = event === 'one-different-kind-of-day' ? event : '';
+        experienceHash = hash || '';
+        activeTab = 'experience';
+        render();
+        window.scrollTo({top:0,behavior:'instant'});
+      }
+
       function setTab(tab) {
-        if (tab === 'experience') { if (language === 'hr') location.href = '/app/experience/'; return; }
+        if (tab === 'experience') { openExperience(); return; }
         if (tab === 'where') {
           whereCategory = 'all';
           whereQuery = '';
@@ -3076,6 +3101,7 @@
           next === 'en'
             ? 'en'
             : 'hr';
+        if (language !== 'hr' && activeTab === 'experience') activeTab = 'explore';
 
         setStored(
           APP_LANGUAGE_KEY,
@@ -4051,6 +4077,16 @@
         'click',
         event => {
 
+          const experienceLink = event.target.closest('a[href]');
+          if (experienceLink && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            const url = new URL(experienceLink.href, location.origin);
+            if (url.origin === location.origin && (url.pathname === '/app/experience/' || (url.pathname === '/app/' && url.searchParams.get('tab') === 'experience'))) {
+              event.preventDefault();
+              openExperience(url.searchParams.get('event') || '', url.hash);
+              return;
+            }
+          }
+
           const tabLink =
             event.target.closest(
               '[data-open-tab]'
@@ -4343,11 +4379,16 @@
           'where',
           'journal',
           'saved',
-          'december'
+          'december',
+          'experience'
         ].includes(initialTab)
       ) {
         activeTab =
           initialTab;
+        if(initialTab === 'experience') {
+          experienceEvent = new URLSearchParams(location.search).get('event') || '';
+          experienceHash = location.hash;
+        }
       }
 
       setLanguage(
