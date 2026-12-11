@@ -2135,7 +2135,15 @@
             ${categoryCards()}
           </section>
 
-          ${language === 'hr' ? `<div data-experience-promo hidden></div>` : ''}
+          ${language === 'hr' ? `<div data-experience-promo hidden></div>
+          <section class="section journal-section" aria-labelledby="home-experience-title">
+            <div class="eyebrow">MOVE&amp;TRY EXPERIENCE</div>
+            <h2 id="home-experience-title">Znatiželju pretvaramo u iskustvo.</h2>
+            <a class="feature journal-entry-button" href="/app/?tab=experience" data-open-tab="experience">
+              <span><strong>Događanja, radionice i susreti.</strong><small>Otkrij Experience</small></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </section>` : ''}
           <section class="section journal-section">
             <div class="eyebrow">
               MOVE&TRY STORIES
