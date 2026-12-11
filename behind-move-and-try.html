@@ -29,6 +29,51 @@
     @media (max-width:768px) { .header-behind-link { display:none; } }
   </style>
   <link rel="stylesheet" href="/consent.css">
+<style>
+.behind-author {
+    display:grid;
+    grid-template-columns:210px minmax(0,1fr);
+    gap:38px;
+    align-items:center;
+    max-width:860px;
+    margin:95px auto 60px;
+    padding-top:55px;
+    border-top:1px solid #d8d8d1;
+}
+.behind-author img {
+    width:100%;
+    height:auto;
+    display:block;
+    object-fit:contain;
+}
+.behind-author-label {
+    margin:0 0 12px;
+    color:#728071;
+    font-family:'Manrope',sans-serif;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:.14em;
+}
+.behind-author h2 {
+    margin:0 0 15px;
+    font-family:'DM Serif Display',serif;
+    font-size:38px;
+    font-weight:400;
+}
+.behind-author p {
+    margin:0;
+    color:#5e5e59;
+    font-family:'Manrope',sans-serif;
+    font-size:13px;
+    line-height:1.85;
+}
+@media(max-width:768px){.behind-author {
+        grid-template-columns:1fr;
+    }
+.behind-author img {
+        max-width:280px;
+    }}
+</style>
 </head>
 <body>
 
@@ -194,12 +239,15 @@
       <p>Through people who might give someone else just enough of a push to say:</p>
       <p class="behind-highlight">Okay. I'll try.</p>
     </div>
-    <div class="behind-cta">
-      <p>MAYBE IT'S YOUR TURN TO TRY.</p>
-      <a href="/#find-your-try">FIND SOMETHING TO TRY →</a>
-      <a href="/share-experience.html">SHARE SOMETHING YOU TRIED →</a>
-    </div>
+    
   </section>
+<section class="behind-author">
+  <img src="/images/journal-lidija.jpg" alt="Lidija | MOVE&amp;TRY" loading="lazy">
+  <div>
+    <h2>Lidija | MOVE&amp;TRY</h2>
+    <p>Founder and developer of MOVE&amp;TRY</p>
+  </div>
+</section>
 </main>
 
 <!-- FOOTER -->
