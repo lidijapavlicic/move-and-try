@@ -93,4 +93,5 @@
 
   document.body.appendChild(nav);
   document.body.classList.add('moveandtry-app-active');
+  import('/app/saved.js?v=1').then(()=>window.MoveTrySaved?.mountPublic()).catch(error=>console.warn('MOVE&TRY saved content:',error));
 })();

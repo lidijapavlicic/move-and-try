@@ -87,6 +87,7 @@
       root.append(style,content);
       host.replaceChildren(surface);
       host.removeAttribute('aria-live');
+      window.MoveTrySaved?.mountExperience(root, content, detail);
       if(hash)requestAnimationFrame(()=>scrollToHash(hash));
     }catch(error){
       if(!host.isConnected)return;

@@ -1611,7 +1611,8 @@
   <link rel="stylesheet" href="/hr/experience/promotion.css?v=1">
   <script src="/hr/experience/promotion.js?v=2"></script>
   <script src="/app/december.js?v=2"></script>
-  <script src="/app/experience/screen.js?v=1"></script>
+  <script src="/app/saved.js?v=1"></script>
+  <script src="/app/experience/screen.js?v=2"></script>
   <script>
     if (!window.MT_BROWSER_MODE) (() => {
       'use strict';
@@ -2619,23 +2620,7 @@
 }
       
       function renderSaved() {
-        const t = translations();
-
-        return `
-          <section class="placeholder">
-            <div class="eyebrow">
-              MOVE&TRY
-            </div>
-
-            <h1>
-              ${escapeHTML(t.savedTitle)}
-            </h1>
-
-            <p>
-              ${escapeHTML(t.savedDesc)}
-            </p>
-          </section>
-        `;
+        return window.MoveTrySaved.render(language);
       }
 
       function talksEntry() {
@@ -3077,6 +3062,7 @@
             renderHome
           )();
 
+        window.MoveTrySaved.mount(view, language, render);
         window.MoveTryWorkshops?.mount(view);
         window.MoveTryExperiencePromo?.mount(view, language, true);
         if (activeTab === "december") window.MoveTryDecember.mount(view, language);
@@ -4061,6 +4047,7 @@
           </div>
         `;
 
+        window.MoveTrySaved.addInline(result, {type:'activity',title:selected.name[language],url:selected.url[language],language}, language);
         result.hidden = false;
 
         caption.textContent =
