@@ -20,8 +20,8 @@
   const isHR = path.startsWith('/hr/');
 
   const labels = isHR
-    ? ['Početna', 'Istraži', 'Gdje probati', 'Journal', 'Spremljeno']
-    : ['Home', 'Explore', 'Where to Try', 'Journal', 'Saved'];
+    ? ['Početna', 'Istraži', 'Gdje probati', 'Journal / Talks', 'Spremljeno']
+    : ['Home', 'Explore', 'Where to Try', 'Journal / Talks', 'Saved'];
 
   // Always return to the real app tabs. Public content pages are
   // detail views inside the app experience, not a second navigation system.

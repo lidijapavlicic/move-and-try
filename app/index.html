@@ -358,6 +358,12 @@
     .journal-entry-button strong { color: #fff; font-size: 15px; }
     .journal-entry-button small { color: #e2e7db; font-size: 12px; }
 
+    .app-journal-filter.app-talks-entry{display:inline-flex;align-items:center;background:#1f2a18;color:#fff;border-color:#1f2a18}
+    .app-talks-status{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;color:#536041;border:1px solid #bfc4b8;padding:7px 10px;margin:10px 0 20px}
+    .app-talks-panel{padding:22px;border:1px solid var(--line);background:#eaeae6}
+    .app-talks-panel p{font-size:14px;line-height:1.75;color:#555950;margin:0 0 16px}
+    .app-talks-panel p:last-child{margin:0}
+    .bottom button[data-tab="journal"] span{max-width:100%;line-height:1.15;text-align:center}
     /* SECONDARY TABS */
 
     .placeholder {
@@ -1481,7 +1487,7 @@
         <path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/>
         <path d="M8 9h7M8 13h7"/>
       </svg>
-      <span data-nav="journal">Journal</span>
+      <span data-nav="journal">Journal / Talks</span>
     </button>
 
     <button type="button" data-tab="saved">
@@ -1716,7 +1722,7 @@
           home: 'Početna',
           explore: 'Istraži',
           where: 'Gdje probati',
-          journal: 'Journal',
+          journal: 'Journal / Talks',
           experience: 'Experience',
           saved: 'Spremljeno',
 
@@ -1727,9 +1733,9 @@
           categories: 'Istraži po kategorijama',
           categoryHint: 'Odaberi ono što te zanima.',
 
-          journalTitle: 'The Journal',
+          journalTitle: 'The Journal / Talks',
           journalDesc: 'Priče, iskustva i ljudi iza novih početaka.',
-          journalOpen: 'Otvori Journal',
+          journalOpen: 'Otvori Journal / Talks',
 
           exploreTitle: 'Što želiš isprobati?',
           exploreDesc: 'Pronađi inspiraciju u šest MOVE&TRY kategorija.',
@@ -1797,7 +1803,7 @@
           home: 'Home',
           explore: 'Explore',
           where: 'Where to Try',
-          journal: 'Journal',
+          journal: 'Journal / Talks',
           experience: 'Experience',
           saved: 'Saved',
 
@@ -1808,9 +1814,9 @@
           categories: 'Explore by category',
           categoryHint: 'Choose what interests you.',
 
-          journalTitle: 'The Journal',
+          journalTitle: 'The Journal / Talks',
           journalDesc: 'Stories, experiences and the people behind new beginnings.',
-          journalOpen: 'Open the Journal',
+          journalOpen: 'Open Journal / Talks',
 
           exploreTitle: 'What would you like to try?',
           exploreDesc: 'Find inspiration across six MOVE&TRY categories.',
@@ -1884,18 +1890,18 @@
           en: '/move.html'
         },
         {
-          id: 'CREATE',
-          key: 'categoryCreate',
-          image: '/images/category-create.webp',
-          hr: '/hr/create.html',
-          en: '/create.html'
-        },
-        {
           id: 'LEARN',
           key: 'categoryLearn',
           image: '/images/category-learn.webp',
           hr: '/hr/learn.html',
           en: '/learn.html'
+        },
+        {
+          id: 'CREATE',
+          key: 'categoryCreate',
+          image: '/images/category-create.webp',
+          hr: '/hr/create.html',
+          en: '/create.html'
         },
         {
           id: 'EXPLORE',
@@ -1976,16 +1982,16 @@
           language === 'hr'
             ? [
                 'Trči. Pleši. Penji se. Kreni.',
-                'Stvaraj. Slikaj. Oblikuj.',
                 'Uči. Pitaj. Otkrij.',
+                'Stvaraj. Slikaj. Oblikuj.',
                 'Kreni drugim putem. Istraži.',
                 'Usudi se pokušati.',
                 'Zastani. Razgovaraj. Brini o sebi.'
               ]
             : [
                 'Run. Dance. Climb. Move.',
-                'Make. Paint. Create.',
                 'Learn. Ask. Discover.',
+                'Make. Paint. Create.',
                 'Take a different path. Explore.',
                 'Dare to try.',
                 'Pause. Talk. Take care.'
@@ -2125,7 +2131,7 @@
 
           <section class="section">
             <div class="eyebrow">
-              MOVE · CREATE · LEARN · EXPLORE · DARE · CARE
+              MOVE · LEARN · CREATE · EXPLORE · DARE · CARE
             </div>
 
             <h2>
@@ -2632,6 +2638,25 @@
         `;
       }
 
+      function talksEntry() {
+        return '<a class="app-journal-filter app-talks-entry" href="/app/?tab=talks" data-open-tab="talks">TALKS ↗</a>';
+      }
+
+      function renderTalks() {
+        const hr = language === 'hr';
+        return `
+          <section class="app-journal app-talks">
+            <a class="app-experience-up" href="/app/?tab=journal" data-open-tab="journal">← THE JOURNAL</a>
+            <div class="eyebrow">THE JOURNAL · TALKS</div>
+            <h1>${hr ? 'Razgovori koji pokreću.' : 'Conversations that move us.'}</h1>
+            <span class="app-talks-status">${hr ? 'DOLAZI 2027.' : 'COMING IN 2027'}</span>
+            <div class="app-talks-panel">
+              <p>${hr ? 'TALKS je događajni format unutar The Journala. Prostor za panele, rasprave, razgovore, gostovanja i govore — susrete s ljudima, znanjima, idejama i različitim perspektivama.' : 'TALKS is an event format within The Journal. A space for panels, discussions, conversations and guest speakers — connecting people, knowledge, ideas and different perspectives.'}</p>
+              <p>${hr ? 'Najave događanja, programe i predstavljanja gostiju, a kasnije i prijenose, snimke i osvrte, objavljivat ćemo u sklopu The Journala.' : 'Event announcements, programmes and guest introductions, followed by broadcasts, recordings and reflections when available, will be published within The Journal.'}</p>
+            </div>
+          </section>`;
+      }
+
       function renderJournal() {
         const t = translations();
 
@@ -2650,6 +2675,7 @@
                 THE JOURNAL.
               </h1>
 
+              <div class="app-journal-filters">${talksEntry()}</div>
               <p class="app-journal-message">
                 ${language === 'hr'
                   ? 'Učitavanje članaka…'
@@ -2792,6 +2818,7 @@
                   `
                 )
                 .join('')}
+              ${talksEntry()}
             </div>
 
             ${journalFilter === 'personal'
@@ -3038,6 +3065,7 @@
           explore: renderExplore,
           where: renderWhere,
           journal: renderJournal,
+          talks: renderTalks,
           saved: renderSaved,
           december: () => window.MoveTryDecember.render(language),
           experience: () => window.MoveTryExperience.render()
@@ -3057,7 +3085,7 @@
         navButtons.forEach(button => {
           if (
             button.dataset.tab ===
-            (activeTab === "december" ? "home" : activeTab === "experience" ? "explore" : activeTab)
+            (activeTab === "december" ? "home" : activeTab === "experience" ? "explore" : activeTab === "talks" ? "journal" : activeTab)
           ) {
             button.setAttribute(
               'aria-current',
@@ -3258,8 +3286,8 @@
 
       const PUSH_CATEGORIES = [
         'MOVE',
-        'CREATE',
         'LEARN',
+        'CREATE',
         'EXPLORE',
         'DARE',
         'CARE',
@@ -4388,7 +4416,8 @@
           'journal',
           'saved',
           'december',
-          'experience'
+          'experience',
+          'talks'
         ].includes(initialTab)
       ) {
         activeTab =
