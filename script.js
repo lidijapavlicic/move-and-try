@@ -886,6 +886,25 @@ loadLatestUpdate();
 })();
 
 
+/* Shared project navigation — keep existing personal story under About. */
+(function projectNavigation(){
+ const hr=document.documentElement.lang.toLowerCase()==="hr", prefix=hr?"/hr/":"/";
+ const about=prefix+"about-move-and-try.html", journal=prefix+"journal.html";
+ for(const nav of document.querySelectorAll(".site-header .desktop-nav,.site-header .header-actions,.mobile-menu nav")){
+  for(const a of nav.querySelectorAll("a[href]")){
+   const p=new URL(a.href,location.href).pathname;
+   if(/^(\/hr)?\/behind-move-and-try\.html$/.test(p)&&!/^(EN|HR)$/.test(a.textContent.trim())){
+    a.href=about;a.textContent=hr?"O MOVE&TRY":"ABOUT MOVE&TRY";
+    a.removeAttribute("aria-current");a.classList.remove("nav-active");
+    if(location.pathname===about)a.setAttribute("aria-current","page");
+   }
+   if(/^(\/hr)?\/journal\.html$/.test(p)&&!/^(EN|HR)$/.test(a.textContent.trim()))a.textContent="THE JOURNAL / TALKS";
+  }
+ }
+ const mobile=document.querySelector(".mobile-menu");if(mobile)mobile.style.overflowY="auto";
+ const style=document.createElement("style");style.textContent="@media(min-width:769px){.site-header .desktop-nav{gap:clamp(8px,1.3vw,24px);flex-wrap:wrap}.site-header .desktop-nav a{white-space:nowrap}}";document.head.append(style);
+})();
+
 /* =========================
    MOBILE MENU
 ========================= */
