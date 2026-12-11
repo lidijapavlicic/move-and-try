@@ -831,78 +831,82 @@ loadLatestUpdate();
 })();
 
 
-/* =========================
-   APP LINK — SHARED SITE NAVIGATION
-   Adds APP only where it is missing.
-   Works on HR and EN pages using script.js.
-========================= */
-(function ensureAppNavigationLink() {
-    const appUrl = "/app/";
-
-    function isAppLink(link) {
-        if (link.textContent.trim().toUpperCase() === "APP") return true;
-        try {
-            const url = new URL(link.getAttribute("href") || "", window.location.href);
-            return url.origin === window.location.origin &&
-                /^\/app(?:\/|\/index\.html)?$/.test(url.pathname);
-        } catch (_) {
-            return false;
-        }
-    }
-
-    function addLink(nav) {
-        if (!nav) return;
-
-        const links = Array.from(nav.querySelectorAll("a"));
-        const appLinks = links.filter(isAppLink);
-        const journalLink = links.find(link => {
-            try {
-                const url = new URL(link.getAttribute("href") || "", window.location.href);
-                return url.origin === window.location.origin &&
-                    /\/journal(?:\.html|\/)?$/.test(url.pathname);
-            } catch (_) {
-                return false;
-            }
-        });
-
-        const link = appLinks[0] || document.createElement("a");
-        if (!appLinks.length) {
-            link.href = appUrl;
-            link.textContent = "APP";
-        }
-
-        // Remove duplicates while preserving the original link and its styling.
-        appLinks.slice(1).forEach(duplicate => duplicate.remove());
-
-        if (journalLink && journalLink !== link) {
-            nav.insertBefore(link, journalLink);
-        } else if (!link.parentElement) {
-            nav.appendChild(link);
-        }
-    }
-
-    addLink(document.querySelector(".site-header .desktop-nav"));
-    addLink(document.querySelector(".mobile-menu nav"));
-})();
-
-
-/* Shared project navigation — keep existing personal story under About. */
+/* Shared public navigation — one order on every page. */
 (function projectNavigation(){
- const hr=document.documentElement.lang.toLowerCase()==="hr", prefix=hr?"/hr/":"/";
- const about=prefix+"about-move-and-try.html", journal=prefix+"journal.html";
- for(const nav of document.querySelectorAll(".site-header .desktop-nav,.site-header .header-actions,.mobile-menu nav")){
-  for(const a of nav.querySelectorAll("a[href]")){
-   const p=new URL(a.href,location.href).pathname;
-   if(/^(\/hr)?\/behind-move-and-try\.html$/.test(p)&&!/^(EN|HR)$/.test(a.textContent.trim())){
-    a.href=about;a.textContent=hr?"O MOVE&TRY":"ABOUT MOVE&TRY";
-    a.removeAttribute("aria-current");a.classList.remove("nav-active");
-    if(location.pathname===about)a.setAttribute("aria-current","page");
-   }
-   if(/^(\/hr)?\/journal\.html$/.test(p)&&!/^(EN|HR)$/.test(a.textContent.trim()))a.textContent="THE JOURNAL / TALKS";
-  }
- }
- const mobile=document.querySelector(".mobile-menu");if(mobile)mobile.style.overflowY="auto";
- const style=document.createElement("style");style.textContent="@media(min-width:769px){.site-header .desktop-nav{gap:clamp(8px,1.3vw,24px);flex-wrap:wrap}.site-header .desktop-nav a{white-space:nowrap}}";document.head.append(style);
+    const hr = document.documentElement.lang.toLowerCase().startsWith("hr");
+    const prefix = hr ? "/hr/" : "/";
+    const about = prefix + "about-move-and-try.html";
+    const journal = prefix + "journal.html";
+    const page = location.pathname;
+    const items = [
+        {key:"discover",href:prefix+"#find-your-try",label:hr?"OTKRIJ":"DISCOVER"},
+        {key:"contribute",href:prefix+"#be-part-of-it",label:hr?"BUDI DIO PRIČE":"BE PART OF IT"},
+        {key:"where",href:prefix+"#where-to-try",label:hr?"GDJE PROBATI":"WHERE TO TRY"},
+        {key:"app",href:prefix+"#move-try-app",label:"APP"},
+        ...(hr?[{key:"experience",href:"/hr/experience/",label:"EXPERIENCE"}]:[]),
+        {key:"journal",href:journal,label:"THE JOURNAL / TALKS"}
+    ];
+    const aboutItem={key:"about",href:about,label:hr?"O MOVE&TRY":"ABOUT MOVE&TRY"};
+    function keyOf(a){
+        const label=a.textContent.trim().toUpperCase();
+        if(label==="EN"||label==="HR")return "";
+        let u;try{u=new URL(a.getAttribute("href")||"",location.href);}catch{return "";}
+        if(u.origin!==location.origin)return "";
+        if(u.hash==="#find-your-try"||label==="OTKRIJ"||label==="DISCOVER")return "discover";
+        if(u.hash==="#be-part-of-it"||label==="BUDI DIO PRIČE"||label==="BE PART OF IT")return "contribute";
+        if(u.hash==="#where-to-try"||/^(\/hr)?\/where-to-try\.html$/.test(u.pathname))return "where";
+        if(label==="APP"||u.hash==="#move-try-app"||/^\/app(?:\/|\/index\.html)?$/.test(u.pathname))return "app";
+        if(/^(\/hr)?\/experience(?:\/index\.html|\/)?$/.test(u.pathname)||label==="EXPERIENCE")return "experience";
+        if(/^(\/hr)?\/journal(?:\.html|\/)?$/.test(u.pathname))return "journal";
+        if(/^(\/hr)?\/(?:behind|about)-move-and-try\.html$/.test(u.pathname))return "about";
+        return "";
+    }
+    function apply(a,item){
+        a.href=item.href;
+        a.textContent=item.label;
+        a.classList.remove("nav-active");
+        a.removeAttribute("aria-current");
+        if((item.key==="journal"&&(page===journal||page.startsWith(prefix+"journal/")))||
+           (item.key==="experience"&&page.startsWith("/hr/experience/"))||
+           (item.key==="about"&&(page===about||page===prefix+"behind-move-and-try.html"))){
+            a.setAttribute("aria-current","page");
+        }
+        return a;
+    }
+    function sync(nav,isMobile){
+        if(!nav)return;
+        const links=Array.from(nav.querySelectorAll("a[href]"));
+        // Only normal MOVE&TRY navigation; never editor, NEXT or unrelated menus.
+        if(!links.some(a=>keyOf(a)==="journal"))return;
+        const desired=isMobile?[...items,aboutItem]:items;
+        const fragment=document.createDocumentFragment();
+        for(const item of desired){
+            const matches=links.filter(a=>keyOf(a)===item.key);
+            const a=matches[0]||document.createElement("a");
+            matches.slice(1).forEach(n=>n.remove());
+            fragment.append(apply(a,item));
+        }
+        links.filter(a=>keyOf(a)&&!desired.some(i=>i.key===keyOf(a))).forEach(a=>a.remove());
+        nav.insertBefore(fragment,nav.firstChild);
+    }
+    sync(document.querySelector(".site-header .desktop-nav"),false);
+    sync(document.querySelector(".mobile-menu nav"),true);
+    const actions=document.querySelector(".site-header .header-actions");
+    if(actions){
+        const matches=Array.from(actions.querySelectorAll("a[href]")).filter(a=>keyOf(a)==="about");
+        if(matches.length){
+            apply(matches[0],aboutItem);
+            matches.slice(1).forEach(a=>a.remove());
+        }else if(document.querySelector(".site-header .desktop-nav a[href$='journal.html']")){
+            const a=apply(document.createElement("a"),aboutItem);
+            a.className="header-behind-link";
+            actions.prepend(a);
+        }
+    }
+    const mobile=document.querySelector(".mobile-menu");if(mobile)mobile.style.overflowY="auto";
+    const style=document.createElement("style");
+    style.textContent="@media(min-width:769px){.site-header .desktop-nav{gap:clamp(8px,1.3vw,24px);flex-wrap:wrap}.site-header .desktop-nav a{white-space:nowrap}}";
+    document.head.append(style);
 })();
 
 /* =========================
