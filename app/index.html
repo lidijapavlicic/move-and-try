@@ -388,6 +388,20 @@
       font-weight: 800;
     }
 
+    /* EXPERIENCE ENTRY — EXPLORE */
+    .explore-experience-entry {
+      margin: 0 0 20px;
+      padding: 14px 17px;
+      min-height: 60px;
+      background: var(--green);
+      color: #fff;
+      border: 1px solid var(--green);
+      text-decoration: none;
+    }
+    .explore-experience-entry strong { color: #fff; font-size: 12px; letter-spacing: .06em; }
+    .explore-experience-entry small { color: #f0f2ed; margin-top: 4px; }
+    .explore-experience-entry > span:last-child { font-size: 18px; }
+
     /* SURPRISE ME — EXPLORE */
 
     .surprise-box {
@@ -531,7 +545,7 @@
       bottom: 0;
       left: 0;
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       align-items: stretch;
       padding:
         10px max(8px, env(safe-area-inset-right))
@@ -1458,7 +1472,6 @@
       <span data-nav="where">Gdje probati</span>
     </button>
 
-    <button type="button" id="app-experience-nav" data-tab="experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg><span data-nav="experience">Experience</span></button>
     <button type="button" data-tab="journal">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/>
@@ -2165,6 +2178,13 @@
             <p>
               ${escapeHTML(t.exploreDesc)}
             </p>
+
+            ${language === 'hr' ? `
+              <a class="feature explore-experience-entry" href="/app/experience/">
+                <span><strong>MOVE&amp;TRY EXPERIENCE</strong><small>Otkrij događanja, radionice i susrete.</small></span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ` : ''}
 
             <div class="surprise-box">
 
@@ -3008,9 +3028,6 @@
 
         window.MoveTryWorkshops?.mount(view);
         window.MoveTryExperiencePromo?.mount(view, language, true);
-        const experienceNav = document.getElementById("app-experience-nav");
-        if (experienceNav) experienceNav.hidden = language !== "hr";
-        document.querySelector(".bottom").style.gridTemplateColumns = `repeat(${language === "hr" ? 6 : 5}, minmax(0, 1fr))`;
         if (activeTab === "december") window.MoveTryDecember.mount(view, language);
 
         navButtons.forEach(button => {
