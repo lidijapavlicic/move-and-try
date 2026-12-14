@@ -176,6 +176,8 @@
     .status{color:#8e2929;font-size:14px;line-height:1.5;margin:12px 0 0}
     .status:empty{display:none}
     [hidden]{display:none!important}
+    .match-photo{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:14px}
+    .match-link{display:block;margin-top:14px;color:#30381c;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
   </style>
 </head>
 <body>
@@ -310,7 +312,7 @@
         </div>
         <div class="small">Identifikator odgovora: <span id="responseId"></span></div>
         <div class="small">
-          Ovo je testni prototip. U budućoj verziji MOVE&TRY-a preporuke bi se povezivale s početničkim vodičima, iskustvima stvarnih ljudi, stručnim informacijama i provjerenim opcijama „Gdje probati”.
+          Ovo je testni prototip. Otvori pojedinu aktivnost i istraži dostupne vodiče, iskustva, stručne informacije i opcije „Gdje probati”. Sadržaj se razlikuje ovisno o aktivnosti.
         </div>
       </div>
     </section>
@@ -370,60 +372,232 @@ next.addEventListener('click',()=>{
   else submitAnswers();
 });
 
+// Editorial prototype catalogue: published activity pages only.
 const activities = [
   {
-    id:"womens-boxing",
-    name:"Ženski boks",
-    tags:["Aktivno","Izazov","Početnički"],
-    desc:"Dobar izbor ako želiš energiju, osjećaj snage i jasan početnički format.",
-    score:a => (a.need==="energy"?3:0)+(a.need==="challenge"?2:0)+(a.first==="beginner"?1:0)+(a.first==="trial"?1:0)
+    "id": "running",
+    "name": "Trčanje",
+    "image": "running-forest.jpg",
+    "tags": [
+      "MOVE",
+      "Kretanje",
+      "Fleksibilno"
+    ],
+    "desc": "Istraži kako napraviti prve korake u trčanju, vlastitim tempom.",
+    "needs": {
+      "energy": 6,
+      "challenge": 3,
+      "reset": 5,
+      "creative": 0
+    },
+    "free": true,
+    "time": [
+      "short",
+      "medium"
+    ],
+    "first": [
+      "trial",
+      "solo",
+      "beginner"
+    ]
   },
   {
-    id:"pole-dance",
-    name:"Pole dance",
-    tags:["Aktivno","Novo iskustvo","Samopouzdanje"],
-    desc:"Za osobu koja želi fizički izazov, nešto drukčije i osjećaj napretka.",
-    score:a => (a.need==="challenge"?3:0)+(a.need==="energy"?1:0)+(a.first==="clear"?1:0)+(a.first==="solo"?1:0)
+    "id": "horse-riding",
+    "name": "Jahanje",
+    "image": "horse-riding-1.jpg",
+    "tags": [
+      "MOVE",
+      "Priroda",
+      "Novo iskustvo"
+    ],
+    "desc": "Otkrij prvi susret s konjima i što možeš očekivati od jahanja.",
+    "needs": {
+      "energy": 3,
+      "challenge": 6,
+      "reset": 5,
+      "creative": 0
+    },
+    "time": [
+      "medium",
+      "long"
+    ],
+    "first": [
+      "clear",
+      "beginner"
+    ]
   },
   {
-    id:"archery",
-    name:"Streličarstvo",
-    tags:["Fokus","Izazov","Drukčije"],
-    desc:"Ako želiš izaći iz rutine bez klasičnog fitness formata i probati nešto neočekivano.",
-    score:a => (a.need==="challenge"?3:0)+(a.time==="medium"?1:0)+(a.first==="beginner"?1:0)
+    "id": "pole-dance",
+    "name": "Pole dance",
+    "image": "pole-dance-woman.jpg",
+    "tags": [
+      "MOVE",
+      "Snaga",
+      "Izazov"
+    ],
+    "desc": "Upoznaj spoj plesa, snage i akrobatike kroz sadržaje za početnike.",
+    "needs": {
+      "energy": 6,
+      "challenge": 6,
+      "reset": 1,
+      "creative": 2
+    },
+    "time": [
+      "short",
+      "medium"
+    ],
+    "first": [
+      "clear",
+      "beginner"
+    ]
   },
   {
-    id:"natural-perfume",
-    name:"Izrada prirodnog parfema",
-    tags:["Kreativno","Mirnije","Iskustveno"],
-    desc:"Za kreativni reset i iskustvo u kojem nešto izrađuješ vlastitim rukama.",
-    score:a => (a.need==="creative"?4:0)+(a.need==="reset"?1:0)+(a.time==="medium"?1:0)
+    "id": "drawing-and-painting-for-adults",
+    "name": "Crtanje i slikanje za odrasle",
+    "image": "drawing-and-painting-for-adults-sketch.jpg",
+    "tags": [
+      "CREATE",
+      "Kreativnost",
+      "Vlastiti tempo"
+    ],
+    "desc": "Otkrij crtanje i slikanje kao priliku za kreativno istraživanje.",
+    "needs": {
+      "energy": 0,
+      "challenge": 2,
+      "reset": 6,
+      "creative": 6
+    },
+    "free": true,
+    "time": [
+      "short",
+      "medium",
+      "long"
+    ],
+    "first": [
+      "solo",
+      "trial",
+      "beginner"
+    ]
   },
   {
-    id:"mandala-art",
-    name:"Mandala art",
-    tags:["Kreativno","Opuštajuće","Početnički"],
-    desc:"Ako tražiš mirniji odmak od rutine, kreativnost i nizak prag za prvi pokušaj.",
-    score:a => (a.need==="creative"?3:0)+(a.need==="reset"?2:0)+(a.first==="beginner"?1:0)
+    "id": "mosaic-making",
+    "name": "Izrada mozaika",
+    "image": "mosaic-making-detail.jpg",
+    "tags": [
+      "CREATE",
+      "Ručni rad",
+      "Kreativnost"
+    ],
+    "desc": "Saznaj kako od malih dijelova nastaje tvoj prvi mozaik.",
+    "needs": {
+      "energy": 0,
+      "challenge": 3,
+      "reset": 4,
+      "creative": 6
+    },
+    "time": [
+      "medium",
+      "long"
+    ],
+    "first": [
+      "clear",
+      "beginner"
+    ]
   },
   {
-    id:"running",
-    name:"Trčanje za početnike",
-    tags:["Aktivno","Fleksibilno","Jednostavan početak"],
-    desc:"Ako želiš kretanje uz malu logistiku, fleksibilno vrijeme i jednostavan prvi korak.",
-    score:a => (a.need==="energy"?3:0)+(a.time==="short"?2:0)+(a.budget==="free"?4:a.budget==="up_to_20"?2:0)+(a.first==="trial"?1:0)
+    "id": "tufting",
+    "name": "Tufting",
+    "image": "tufting-1.png",
+    "tags": [
+      "CREATE",
+      "Tekstil",
+      "Novo iskustvo"
+    ],
+    "desc": "Upoznaj tehniku izrade tekstilnih radova i tepiha.",
+    "needs": {
+      "energy": 1,
+      "challenge": 5,
+      "reset": 2,
+      "creative": 6
+    },
+    "time": [
+      "long",
+      "medium"
+    ],
+    "first": [
+      "clear",
+      "beginner"
+    ]
+  },
+  {
+    "id": "natural-perfume-making",
+    "name": "Izrada prirodnih parfema",
+    "image": "natural-perfume-spray.jpg",
+    "tags": [
+      "CREATE",
+      "Mirisi",
+      "Kreativnost"
+    ],
+    "desc": "Istraži svijet mirisa i mogućnost stvaranja vlastitog parfema.",
+    "needs": {
+      "energy": 0,
+      "challenge": 2,
+      "reset": 5,
+      "creative": 6
+    },
+    "time": [
+      "medium"
+    ],
+    "first": [
+      "clear",
+      "beginner"
+    ]
+  },
+  {
+    "id": "pottery",
+    "name": "Lončarstvo",
+    "image": "create-pottery-hands.jpg",
+    "tags": [
+      "CREATE",
+      "Glina",
+      "Ručni rad"
+    ],
+    "desc": "Otkrij rad s glinom i prve korake u oblikovanju vlastitog predmeta.",
+    "needs": {
+      "energy": 0,
+      "challenge": 4,
+      "reset": 6,
+      "creative": 6
+    },
+    "time": [
+      "medium",
+      "long"
+    ],
+    "first": [
+      "clear",
+      "beginner"
+    ]
   }
 ];
+
+function scoreActivity(activity,a){
+  let score=activity.needs[a.need]||0;
+  if(activity.time.includes(a.time)) score+=2;
+  if(activity.first.includes(a.first)) score+=1;
+  if(activity.free && a.budget==='free') score+=5;
+  if(activity.free && a.budget==='up_to_20') score+=2;
+  return score;
+}
 
 async function submitAnswers(){
   if(sending || sent || !confirmAdult.checked || steps.some(el=>!answers[el.querySelector('.option').dataset.key])) return;
   const ranked=activities
-    .map(x=>({...x,points:x.score(answers)}))
+    .map(x=>({...x,points:scoreActivity(x,answers)}))
     .sort((a,b)=>b.points-a.points)
     .slice(0,3);
   const payload={
     id:responseId, gender:answers.gender, age_group:answers.age_group, city:answers.city,
-    version:'prototype-v2', need:answers.need, barrier:answers.barrier, time_preference:answers.time, budget:answers.budget,
+    version:'prototype-v3', need:answers.need, barrier:answers.barrier, time_preference:answers.time, budget:answers.budget,
     first_priority:answers.first, recommendations:ranked.map(x=>x.id)
   };
   sending=true;
@@ -464,10 +638,12 @@ function showResults(ranked){
   const grid=document.getElementById('resultGrid');
   grid.innerHTML=ranked.map((r,i)=>`
     <div class="result">
+      <img class="match-photo" src="/images/${r.image}" alt="" loading="lazy">
       <div class="kicker">Prijedlog ${i+1}</div>
       <h3>${r.name}</h3>
       <p>${r.desc}</p>
       ${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}
+      <a class="match-link" href="/hr/${r.id}.html" target="_blank" rel="noopener">Istraži aktivnost →</a>
     </div>
   `).join('');
 
@@ -480,7 +656,7 @@ function showResults(ranked){
 
   document.getElementById('why').innerHTML =
     `<strong>Zašto ovi prijedlozi?</strong><br>
-     Prijedlozi su probno rangirani prema tvojim potrebama, uz dio odgovora o vremenu, budžetu i prvom dolasku. Rekla si da ${firstText}. Odgovor o izazovima i demografski podaci služe istraživanju, a ne rangiranju aktivnosti.`;
+     Prijedlozi su odabrani među objavljenim aktivnostima na MOVE&TRY-ju prema tvojim potrebama i okvirnim preferencijama. Rangiranje je eksperimentalno; cijene, trajanje, lokacije i dostupnost konkretnih termina nisu provjereni. Ako tražiš besplatnu opciju, trčanje ili samostalno crtanje s materijalima koje već imaš mogu biti početna ideja; ostali prijedlozi mogu uključivati trošak. Rekla si da ${firstText}. Odgovor o izazovima i demografski podaci služe istraživanju, a ne rangiranju aktivnosti.`;
   results.scrollIntoView({block:'start'});
 }
 renderStep();
