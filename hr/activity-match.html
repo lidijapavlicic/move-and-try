@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MOVE&TRY – Što da probam?</title>
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="Sudjeluj u korisničkom testiranju MOVE&TRY Activity Match prototipa.">
+  <style>
+    :root{
+      --bg:#f6f3ee;
+      --card:#ffffff;
+      --text:#161616;
+      --muted:#6d6a64;
+      --line:#ded8cf;
+      --accent:#111111;
+      --soft:#eee9e1;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    .wrap{
+      max-width:860px;
+      margin:0 auto;
+      padding:28px 18px 56px;
+    }
+    .brand{
+      font-weight:800;
+      letter-spacing:.12em;
+      font-size:14px;
+      margin-bottom:30px;
+    }
+    .hero h1{
+      font-size:clamp(34px,7vw,64px);
+      line-height:.98;
+      margin:0 0 16px;
+      max-width:720px;
+    }
+    .hero p{
+      font-size:18px;
+      line-height:1.55;
+      color:var(--muted);
+      max-width:690px;
+      margin:0 0 24px;
+    }
+    .note{
+      border:1px solid var(--line);
+      background:var(--soft);
+      border-radius:16px;
+      padding:14px 16px;
+      font-size:14px;
+      line-height:1.45;
+      margin-bottom:22px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:24px;
+      box-shadow:0 7px 28px rgba(0,0,0,.04);
+    }
+    .progress{
+      display:flex;
+      gap:7px;
+      margin-bottom:22px;
+    }
+    .bar{
+      height:5px;
+      flex:1;
+      background:#e9e5de;
+      border-radius:10px;
+      overflow:hidden;
+    }
+    .bar.on{background:#111}
+    .step{display:none}
+    .step.active{display:block}
+    .kicker{
+      color:var(--muted);
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:8px;
+    }
+    h2{
+      font-size:28px;
+      margin:0 0 18px;
+      line-height:1.15;
+    }
+    .options{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+    button.option{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:white;
+      padding:16px;
+      text-align:left;
+      cursor:pointer;
+      font-size:16px;
+      transition:.15s ease;
+    }
+    button.option:hover{border-color:#111; transform:translateY(-1px)}
+    button.option.selected{background:#111;color:#fff;border-color:#111}
+    .nav{
+      display:flex;
+      gap:10px;
+      margin-top:22px;
+      justify-content:space-between;
+    }
+    .btn{
+      border:0;
+      border-radius:999px;
+      padding:13px 20px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:15px;
+    }
+    .primary{background:#111;color:white}
+    .secondary{background:#eee9e1;color:#111}
+    .btn:disabled{opacity:.35;cursor:not-allowed}
+    .results{display:none}
+    .results.active{display:block}
+    .result-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+      margin-top:18px;
+    }
+    .result{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      background:#fff;
+    }
+    .result h3{margin:0 0 8px;font-size:20px}
+    .result p{margin:0 0 12px;color:var(--muted);line-height:1.45;font-size:14px}
+    .tag{
+      display:inline-block;
+      padding:6px 9px;
+      border-radius:999px;
+      background:var(--soft);
+      margin:3px 4px 3px 0;
+      font-size:12px;
+    }
+    .why{
+      margin-top:22px;
+      padding:18px;
+      border-radius:16px;
+      background:#111;
+      color:#fff;
+      line-height:1.55;
+    }
+    .small{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+    @media(max-width:680px){
+      .options,.result-grid{grid-template-columns:1fr}
+      .card{padding:18px}
+      .hero h1{font-size:42px}
+    }
+    .brand img{display:block;width:min(230px,70%);height:auto}
+    .option:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #788655;outline-offset:3px}
+    .privacy{font-size:13px;color:var(--muted);line-height:1.55;margin:16px 0 0}
+    .privacy a,.small a{color:inherit;text-decoration:underline}
+    .confirm{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;margin:20px 0 0}
+    .confirm input{width:20px;height:20px;flex-shrink:0;accent-color:#111}
+    .status{color:#8e2929;font-size:14px;line-height:1.5;margin:12px 0 0}
+    .status:empty{display:none}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="brand" href="/hr/" aria-label="MOVE&TRY početna" style="display:block"><img src="/images/move-and-try-logo.png" alt="MOVE&TRY"></a>
+
+    <section class="hero">
+      <h1>Što da probam?</h1>
+      <p>Pomozi mi oblikovati budući MOVE&TRY Activity Match. Odgovori na nekoliko pitanja i isprobaj kako bi ti platforma mogla predlagati aktivnosti.</p>
+    </section>
+
+    <div class="note">
+      <strong>Prototip za korisničko testiranje:</strong> preporuke se generiraju unaprijed definiranim pravilima, bez uporabe umjetne inteligencije. Cijene, dostupnost i lokacije aktivnosti nisu provjerene. Testiranje je namijenjeno punoljetnim osobama.<p class="privacy">Sudjelovanje je dobrovoljno. Odgovore, dobnu skupinu, spol, mjesto stanovanja, prikazane prijedloge, identifikator zapisa i vrijeme slanja spremamo u Supabase radi analize potreba korisnika i razvoja prototipa. Ne tražimo ime, e-mail ni točnu adresu. Podaci se čuvaju koliko je potrebno za analizu, a zatim se pojedinačni zapisi brišu. Za pitanja i brisanje odgovora javi se na <a href="mailto:hello@moveandtry.com">hello@moveandtry.com</a> uz identifikator odgovora koji ćeš dobiti nakon slanja. Više: <a href="/hr/privacy-policy.html" target="_blank" rel="noopener">Politika privatnosti</a>.</p>
+    </div>
+
+    <div class="card" id="quiz">
+      <div class="progress" id="progress"></div>
+
+      <div class="step active" data-step="0">
+        <div class="kicker">1 / 8</div>
+        <h2>Što ti trenutno najviše treba?</h2>
+        <div class="options">
+          <button class="option" data-key="need" data-value="energy">Više energije i kretanja</button>
+          <button class="option" data-key="need" data-value="creative">Nešto kreativno i drukčije</button>
+          <button class="option" data-key="need" data-value="challenge">Izazov i izlazak iz zone komfora</button>
+          <button class="option" data-key="need" data-value="reset">Odmak od rutine i reset</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="1">
+        <div class="kicker">2 / 8</div>
+        <h2>Kako se želiš osjećati nakon aktivnosti?</h2>
+        <div class="options">
+          <button class="option" data-key="feel" data-value="strong">Snažno i aktivno</button>
+          <button class="option" data-key="feel" data-value="proud">Ponosno jer sam probala nešto novo</button>
+          <button class="option" data-key="feel" data-value="calm">Mirnije i opuštenije</button>
+          <button class="option" data-key="feel" data-value="inspired">Inspirirano i kreativno</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="kicker">3 / 8</div>
+        <h2>Koliko vremena želiš odvojiti?</h2>
+        <div class="options">
+          <button class="option" data-key="time" data-value="short">Do 60 minuta</button>
+          <button class="option" data-key="time" data-value="medium">1–2 sata</button>
+          <button class="option" data-key="time" data-value="long">Pola dana mi je u redu</button>
+          <button class="option" data-key="time" data-value="flex">Nije mi presudno</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="kicker">4 / 8</div>
+        <h2>Koliko želiš potrošiti za prvi pokušaj?</h2>
+        <div class="options">
+          <button class="option" data-key="budget" data-value="low">Do 15 €</button>
+          <button class="option" data-key="budget" data-value="mid">15–30 €</button>
+          <button class="option" data-key="budget" data-value="high">30 € ili više</button>
+          <button class="option" data-key="budget" data-value="flex">Budžet mi nije presudan</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div class="kicker">5 / 8</div>
+        <h2>Što ti je najvažnije kod prvog dolaska?</h2>
+        <div class="options">
+          <button class="option" data-key="first" data-value="beginner">Da je stvarno prilagođeno početniku</button>
+          <button class="option" data-key="first" data-value="clear">Da unaprijed znam što me čeka</button>
+          <button class="option" data-key="first" data-value="solo">Da mogu doći sama bez neugode</button>
+          <button class="option" data-key="first" data-value="trial">Da ne moram odmah uzeti članarinu/paket</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="5">
+        <div class="kicker">6 / 8 · O tebi</div>
+        <h2>Koji je tvoj spol?</h2>
+        <div class="options">
+          <button type="button" class="option" data-key="gender" data-value="female">Ženski</button>
+          <button type="button" class="option" data-key="gender" data-value="male">Muški</button>
+          <button type="button" class="option" data-key="gender" data-value="other">Drugo</button>
+          <button type="button" class="option" data-key="gender" data-value="undisclosed">Ne želim odgovoriti</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="6">
+        <div class="kicker">7 / 8 · O tebi</div>
+        <h2>Kojoj dobnoj skupini pripadaš?</h2>
+        <div class="options">
+          <button type="button" class="option" data-key="age_group" data-value="18-29">18–29 godina</button>
+          <button type="button" class="option" data-key="age_group" data-value="30-39">30–39 godina</button>
+          <button type="button" class="option" data-key="age_group" data-value="40-54">40–54 godine</button>
+          <button type="button" class="option" data-key="age_group" data-value="55+">55 i više godina</button>
+          <button type="button" class="option" data-key="age_group" data-value="undisclosed">Ne želim odgovoriti</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="7">
+        <div class="kicker">8 / 8 · O tebi</div>
+        <h2>Gdje živiš?</h2>
+        <div class="options">
+          <button type="button" class="option" data-key="city" data-value="zagreb">Zagreb</button>
+          <button type="button" class="option" data-key="city" data-value="zagreb_area">Okolica Zagreba</button>
+          <button type="button" class="option" data-key="city" data-value="split">Split</button>
+          <button type="button" class="option" data-key="city" data-value="rijeka">Rijeka</button>
+          <button type="button" class="option" data-key="city" data-value="osijek">Osijek</button>
+          <button type="button" class="option" data-key="city" data-value="other_hr">Drugi grad / mjesto u Hrvatskoj</button>
+          <button type="button" class="option" data-key="city" data-value="abroad">Inozemstvo</button>
+          <button type="button" class="option" data-key="city" data-value="undisclosed">Ne želim odgovoriti</button>
+        </div>
+      </div>
+
+      <label class="confirm" id="confirmWrap" hidden><input type="checkbox" id="confirmAdult"><span>Imam najmanje 18 godina i dobrovoljno pristajem na spremanje odgovora za navedenu svrhu.</span></label>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="nav">
+        <button class="btn secondary" id="back" disabled>Natrag</button>
+        <button class="btn primary" id="next" disabled>Dalje</button>
+      </div>
+    </div>
+
+    <section class="results" id="results">
+      <div class="card">
+        <div class="kicker">Tvoj Activity Match</div>
+        <h2>Ovo možeš probati</h2>
+        <p class="small" role="status">Hvala ti! Tvoji su odgovori spremljeni.</p>
+        <div class="result-grid" id="resultGrid"></div>
+        <div class="why" id="why"></div>
+        <div class="nav">
+          <a class="btn secondary" href="/hr/" style="text-decoration:none">Istraži MOVE&TRY</a>
+          <button class="btn secondary" onclick="location.reload()">Ponovi test</button>
+        </div>
+        <div class="small">Identifikator odgovora: <span id="responseId"></span></div>
+        <div class="small">
+          Ovo je testni prototip. U budućoj verziji MOVE&TRY-a preporuke bi se povezivale s početničkim vodičima, iskustvima stvarnih ljudi, stručnim informacijama i provjerenim opcijama „Gdje probati”.
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+const answers = {};
+const endpoint = "https://pdyngeaykfpybeafjtpw.supabase.co/rest/v1/activity_match_responses";
+const publicKey = "sb_publishable_liv_WfA9YbjizQvpOrB68w_mkVgR_WK";
+const responseId = crypto.randomUUID();
+const confirmAdult = document.getElementById('confirmAdult');
+const confirmWrap = document.getElementById('confirmWrap');
+const status = document.getElementById('status');
+let sending = false;
+let sent = false;
+let step = 0;
+const steps = [...document.querySelectorAll('.step')];
+const next = document.getElementById('next');
+const back = document.getElementById('back');
+const progress = document.getElementById('progress');
+
+for(let i=0;i<steps.length;i++){
+  const b=document.createElement('div');
+  b.className='bar'+(i===0?' on':'');
+  progress.appendChild(b);
+}
+const bars=[...progress.children];
+
+document.querySelectorAll('.option').forEach(btn=>{
+  btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',()=>{
+    if(sending || sent) return;
+    const parent=btn.closest('.step');
+    parent.querySelectorAll('.option').forEach(x=>{x.classList.remove('selected'); x.setAttribute('aria-pressed','false');});
+    btn.classList.add('selected');
+    btn.setAttribute('aria-pressed','true');
+    answers[btn.dataset.key]=btn.dataset.value;
+    renderStep();
+  });
+});
+
+function renderStep(){
+  steps.forEach((s,i)=>s.classList.toggle('active',i===step));
+  bars.forEach((b,i)=>b.classList.toggle('on',i<=step));
+  const last = step===steps.length-1;
+  confirmWrap.hidden=!last;
+  back.disabled=step===0||sending||sent;
+  const key=steps[step].querySelector('.option').dataset.key;
+  next.disabled=sending||sent||!answers[key]||(last&&!confirmAdult.checked);
+  next.textContent=sending?'Šalje se…':last?'Pošalji i prikaži prijedloge':'Dalje';
+}
+confirmAdult.addEventListener('change',renderStep);
+back.addEventListener('click',()=>{ if(!sending&&!sent&&step>0){step--;status.textContent='';renderStep();} });
+next.addEventListener('click',()=>{
+  if(sending||sent||next.disabled) return;
+  if(step<steps.length-1){ step++; status.textContent=''; renderStep(); }
+  else submitAnswers();
+});
+
+const activities = [
+  {
+    id:"womens-boxing",
+    name:"Ženski boks",
+    tags:["Aktivno","Izazov","Početnički"],
+    desc:"Dobar izbor ako želiš energiju, osjećaj snage i jasan početnički format.",
+    score:a => (a.need==="energy"?3:0)+(a.feel==="strong"?3:0)+(a.need==="challenge"?2:0)+(a.first==="beginner"?1:0)+(a.first==="trial"?1:0)
+  },
+  {
+    id:"pole-dance",
+    name:"Pole dance",
+    tags:["Aktivno","Novo iskustvo","Samopouzdanje"],
+    desc:"Za osobu koja želi fizički izazov, nešto drukčije i osjećaj napretka.",
+    score:a => (a.need==="challenge"?3:0)+(a.feel==="proud"?3:0)+(a.need==="energy"?1:0)+(a.first==="clear"?1:0)+(a.first==="solo"?1:0)
+  },
+  {
+    id:"archery",
+    name:"Streličarstvo",
+    tags:["Fokus","Izazov","Drukčije"],
+    desc:"Ako želiš izaći iz rutine bez klasičnog fitness formata i probati nešto neočekivano.",
+    score:a => (a.need==="challenge"?3:0)+(a.feel==="calm"?2:0)+(a.feel==="proud"?1:0)+(a.time==="medium"?1:0)+(a.first==="beginner"?1:0)
+  },
+  {
+    id:"natural-perfume",
+    name:"Izrada prirodnog parfema",
+    tags:["Kreativno","Mirnije","Iskustveno"],
+    desc:"Za kreativni reset i iskustvo u kojem nešto izrađuješ vlastitim rukama.",
+    score:a => (a.need==="creative"?4:0)+(a.feel==="inspired"?3:0)+(a.need==="reset"?1:0)+(a.time==="medium"?1:0)
+  },
+  {
+    id:"mandala-art",
+    name:"Mandala art",
+    tags:["Kreativno","Opuštajuće","Početnički"],
+    desc:"Ako tražiš mirniji odmak od rutine, kreativnost i nizak prag za prvi pokušaj.",
+    score:a => (a.need==="creative"?3:0)+(a.feel==="calm"?3:0)+(a.need==="reset"?2:0)+(a.first==="beginner"?1:0)
+  },
+  {
+    id:"running",
+    name:"Trčanje za početnike",
+    tags:["Aktivno","Fleksibilno","Jednostavan početak"],
+    desc:"Ako želiš kretanje uz malu logistiku, fleksibilno vrijeme i jednostavan prvi korak.",
+    score:a => (a.need==="energy"?3:0)+(a.feel==="strong"?2:0)+(a.time==="short"?2:0)+(a.budget==="low"?2:0)+(a.first==="trial"?1:0)
+  }
+];
+
+async function submitAnswers(){
+  if(sending || sent || !confirmAdult.checked || steps.some(el=>!answers[el.querySelector('.option').dataset.key])) return;
+  const ranked=activities
+    .map(x=>({...x,points:x.score(answers)}))
+    .sort((a,b)=>b.points-a.points)
+    .slice(0,3);
+  const payload={
+    id:responseId, gender:answers.gender, age_group:answers.age_group, city:answers.city,
+    need:answers.need, feel:answers.feel, time_preference:answers.time, budget:answers.budget,
+    first_priority:answers.first, recommendations:ranked.map(x=>x.id)
+  };
+  sending=true;
+  status.textContent='';
+  confirmAdult.disabled=true;
+  document.querySelectorAll('.option').forEach(b=>b.disabled=true);
+  renderStep();
+  try{
+    const response=await fetch(endpoint,{
+      method:'POST',
+      headers:{'apikey':publicKey,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify(payload),
+      signal:AbortSignal.timeout(15000)
+    });
+    if(!response.ok){
+      const error=await response.json().catch(()=>({}));
+      if(!(response.status===409 && error.code==='23505')) throw new Error('Save failed');
+    }
+    sent=true;
+    showResults(ranked);
+  }catch(error){
+    status.textContent='Odgovore zasad nismo uspjeli potvrditi kao spremljene. Tvoji su odabiri još ovdje; pokušaj ponovno.';
+  }finally{
+    sending=false;
+    confirmAdult.disabled=false;
+    document.querySelectorAll('.option').forEach(b=>b.disabled=false);
+    renderStep();
+  }
+}
+
+function showResults(ranked){
+
+  document.getElementById('responseId').textContent=responseId;
+  document.getElementById('quiz').style.display='none';
+  const results=document.getElementById('results');
+  results.classList.add('active');
+
+  const grid=document.getElementById('resultGrid');
+  grid.innerHTML=ranked.map((r,i)=>`
+    <div class="result">
+      <div class="kicker">Prijedlog ${i+1}</div>
+      <h3>${r.name}</h3>
+      <p>${r.desc}</p>
+      ${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}
+    </div>
+  `).join('');
+
+  const firstText = {
+    beginner:"važno ti je da je prvi korak prilagođen početniku",
+    clear:"želiš unaprijed znati što te čeka",
+    solo:"želiš se osjećati ugodno i ako dolaziš sama",
+    trial:"ne želiš se odmah dugoročno obvezati"
+  }[answers.first];
+
+  document.getElementById('why').innerHTML =
+    `<strong>Zašto ovi prijedlozi?</strong><br>
+     Prijedlozi su probno rangirani prema tvojim potrebama i osjećaju koji želiš postići, uz dio odgovora o vremenu, budžetu i prvom dolasku. Rekla si da ${firstText}. Demografski podaci služe istraživanju, a ne rangiranju aktivnosti.`;
+  results.scrollIntoView({block:'start'});
+}
+renderStep();
+</script>
+</body>
+</html>
