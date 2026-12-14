@@ -231,10 +231,10 @@
         <div class="kicker">4 / 8</div>
         <h2>Koliko želiš potrošiti za prvi pokušaj?</h2>
         <div class="options">
-          <button class="option" data-key="budget" data-value="low">Do 15 €</button>
-          <button class="option" data-key="budget" data-value="mid">15–30 €</button>
-          <button class="option" data-key="budget" data-value="high">30 € ili više</button>
-          <button class="option" data-key="budget" data-value="flex">Budžet mi nije presudan</button>
+          <button class="option" data-key="budget" data-value="free">Besplatno</button>
+          <button class="option" data-key="budget" data-value="up_to_20">Do 20 €</button>
+          <button class="option" data-key="budget" data-value="up_to_50">Do 50 €</button>
+          <button class="option" data-key="budget" data-value="no_limit">Cijena mi nije bitna</button>
         </div>
       </div>
 
@@ -409,7 +409,7 @@ const activities = [
     name:"Trčanje za početnike",
     tags:["Aktivno","Fleksibilno","Jednostavan početak"],
     desc:"Ako želiš kretanje uz malu logistiku, fleksibilno vrijeme i jednostavan prvi korak.",
-    score:a => (a.need==="energy"?3:0)+(a.feel==="strong"?2:0)+(a.time==="short"?2:0)+(a.budget==="low"?2:0)+(a.first==="trial"?1:0)
+    score:a => (a.need==="energy"?3:0)+(a.feel==="strong"?2:0)+(a.time==="short"?2:0)+(a.budget==="free"?4:a.budget==="up_to_20"?2:0)+(a.first==="trial"?1:0)
   }
 ];
 
