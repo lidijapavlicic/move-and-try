@@ -178,6 +178,18 @@
     [hidden]{display:none!important}
     .match-photo{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:14px}
     .match-link{display:block;margin-top:14px;color:#30381c;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .feedback-section{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);line-height:1.55}
+    .feedback-section>p{font-size:14px;color:var(--muted)}
+    .feedback-section fieldset{border:0;padding:0;margin:20px 0;min-width:0}
+    .feedback-section legend{font-weight:700;margin-bottom:8px;line-height:1.4}
+    .feedback-options{display:flex;flex-wrap:wrap;gap:8px}
+    .feedback-options label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font-size:14px;min-height:44px}
+    .feedback-options label:has(input:checked){border-color:#30381c;background:#eef0e9}
+    .feedback-options input{accent-color:#30381c;flex-shrink:0}
+    .feedback-section textarea{display:block;width:100%;margin:10px 0 16px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;resize:vertical;box-sizing:border-box}
+    #feedbackStatus{font-size:14px;line-height:1.5}
+    #feedbackStatus:empty{display:none}
+    @media(max-width:680px){.feedback-options label{width:100%;box-sizing:border-box}}
   </style>
 </head>
 <body>
@@ -190,7 +202,7 @@
     </section>
 
     <div class="note">
-      <strong>Prototip za korisničko testiranje:</strong> preporuke se generiraju unaprijed definiranim pravilima, bez uporabe umjetne inteligencije. Cijene, dostupnost i lokacije aktivnosti nisu provjerene. Testiranje je namijenjeno punoljetnim osobama.<p class="privacy">Sudjelovanje je dobrovoljno. Odgovore, dobnu skupinu, spol, mjesto stanovanja, prikazane prijedloge, identifikator zapisa i vrijeme slanja spremamo u Supabase radi analize potreba korisnika i razvoja prototipa. Ne tražimo ime, e-mail ni točnu adresu. Podaci se čuvaju koliko je potrebno za analizu, a zatim se pojedinačni zapisi brišu. Za pitanja i brisanje odgovora javi se na <a href="mailto:hello@moveandtry.com">hello@moveandtry.com</a> uz identifikator odgovora koji ćeš dobiti nakon slanja. Više: <a href="/hr/privacy-policy.html" target="_blank" rel="noopener">Politika privatnosti</a>.</p>
+      <strong>Prototip za korisničko testiranje:</strong> preporuke se generiraju unaprijed definiranim pravilima, bez uporabe umjetne inteligencije. Cijene, dostupnost i lokacije aktivnosti nisu provjerene. Testiranje je namijenjeno punoljetnim osobama.<p class="privacy">Sudjelovanje je dobrovoljno. Odgovore, dobnu skupinu, spol, mjesto stanovanja, prikazane prijedloge, dobrovoljni završni feedback, identifikator zapisa i vrijeme slanja spremamo u Supabase radi analize potreba korisnika i razvoja prototipa. Ne tražimo ime, e-mail ni točnu adresu. Podaci se čuvaju koliko je potrebno za analizu, a zatim se pojedinačni zapisi brišu. Za pitanja i brisanje odgovora javi se na <a href="mailto:hello@moveandtry.com">hello@moveandtry.com</a> uz identifikator odgovora koji ćeš dobiti nakon slanja. Više: <a href="/hr/privacy-policy.html" target="_blank" rel="noopener">Politika privatnosti</a>.</p>
     </div>
 
     <div class="card" id="quiz">
@@ -306,6 +318,21 @@
         <p class="small" role="status">Hvala ti! Tvoji su odgovori spremljeni.</p>
         <div class="result-grid" id="resultGrid"></div>
         <div class="why" id="why"></div>
+        <section class="feedback-section" aria-labelledby="feedbackTitle">
+          <div class="kicker">ZAVRŠNI FEEDBACK</div>
+          <h2 id="feedbackTitle">Tvoje mišljenje mi je važno.</h2>
+          <p>Kako ti se čini Activity Match? Podijeli svoju reakciju na prikazane prijedloge. Sudjelovanje je dobrovoljno; mišljenje će se povezati s tvojim odgovorima u anketi radi istraživanja.</p>
+          <form id="feedbackForm">
+            <fieldset><legend>Je li ti Activity Match olakšao izbor aktivnosti?</legend><div class="feedback-options"><label><input type="radio" name="ease_of_choice" value="yes" required><span>Da</span></label><label><input type="radio" name="ease_of_choice" value="partly" required><span>Djelomično</span></label><label><input type="radio" name="ease_of_choice" value="no" required><span>Ne</span></label><label><input type="radio" name="ease_of_choice" value="unsure" required><span>Nisam sigurna/siguran</span></label></div></fieldset>
+            <fieldset><legend>Predstavlja li ti ova funkcionalnost dodatnu vrijednost na MOVE&TRY-ju?</legend><div class="feedback-options"><label><input type="radio" name="added_value" value="yes" required><span>Da</span></label><label><input type="radio" name="added_value" value="partly" required><span>Djelomično</span></label><label><input type="radio" name="added_value" value="no" required><span>Ne</span></label><label><input type="radio" name="added_value" value="unsure" required><span>Nisam sigurna/siguran</span></label></div></fieldset>
+            <fieldset><legend>Bi li koristila/koristio ovu funkcionalnost na MOVE&TRY-ju?</legend><div class="feedback-options"><label><input type="radio" name="would_use" value="yes" required><span>Da</span></label><label><input type="radio" name="would_use" value="partly" required><span>Možda, ovisno o situaciji</span></label><label><input type="radio" name="would_use" value="no" required><span>Ne</span></label><label><input type="radio" name="would_use" value="unsure" required><span>Nisam sigurna/siguran</span></label></div></fieldset>
+            <fieldset><legend>Što bi nakon prikazanih prijedloga najvjerojatnije napravila/napravio?</legend><div class="feedback-options"><label><input type="radio" name="next_step" value="open_activity" required><span>Otvorila/otvorio stranicu aktivnosti</span></label><label><input type="radio" name="next_step" value="where_to_try" required><span>Istražila/istražio gdje mogu probati aktivnost</span></label><label><input type="radio" name="next_step" value="consider_attending" required><span>Razmotrila/razmotrio odlazak na aktivnost</span></label><label><input type="radio" name="next_step" value="none" required><span>Ne bih napravila/napravio ništa dalje</span></label><label><input type="radio" name="next_step" value="unsure" required><span>Nisam sigurna/siguran</span></label></div></fieldset>
+            <label for="improvement"><strong>Što ti nedostaje ili bi promijenila/promijenio?</strong> (neobavezno)</label>
+            <textarea id="improvement" name="improvement" maxlength="1000" rows="4" placeholder="Napiši svoje mišljenje. Nemoj unositi osobne podatke."></textarea>
+            <button type="submit" class="btn primary" id="feedbackSubmit">Pošalji mišljenje</button>
+            <p id="feedbackStatus" role="status" aria-live="polite"></p>
+          </form>
+        </section>
         <div class="nav">
           <a class="btn secondary" href="/hr/" style="text-decoration:none">Istraži MOVE&TRY</a>
           <button class="btn secondary" onclick="location.reload()">Ponovi test</button>
@@ -597,7 +624,7 @@ async function submitAnswers(){
     .slice(0,3);
   const payload={
     id:responseId, gender:answers.gender, age_group:answers.age_group, city:answers.city,
-    version:'prototype-v3', need:answers.need, barrier:answers.barrier, time_preference:answers.time, budget:answers.budget,
+    version:'prototype-v3', feedback_offered:true, need:answers.need, barrier:answers.barrier, time_preference:answers.time, budget:answers.budget,
     first_priority:answers.first, recommendations:ranked.map(x=>x.id)
   };
   sending=true;
@@ -659,6 +686,49 @@ function showResults(ranked){
      Prijedlozi su odabrani među objavljenim aktivnostima na MOVE&TRY-ju prema tvojim potrebama i okvirnim preferencijama. Rangiranje je eksperimentalno; cijene, trajanje, lokacije i dostupnost konkretnih termina nisu provjereni. Ako tražiš besplatnu opciju, trčanje ili samostalno crtanje s materijalima koje već imaš mogu biti početna ideja; ostali prijedlozi mogu uključivati trošak. Rekla si da ${firstText}. Odgovor o izazovima i demografski podaci služe istraživanju, a ne rangiranju aktivnosti.`;
   results.scrollIntoView({block:'start'});
 }
+
+const feedbackForm=document.getElementById('feedbackForm');
+feedbackForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!sent || feedbackForm.dataset.saving==='true' || feedbackForm.dataset.saved==='true') return;
+  if(!feedbackForm.reportValidity()) return;
+  const data=new FormData(feedbackForm);
+  const payload={
+    response_id:responseId,
+    ease_of_choice:data.get('ease_of_choice'),
+    added_value:data.get('added_value'),
+    would_use:data.get('would_use'),
+    next_step:data.get('next_step'),
+    improvement:String(data.get('improvement')||'').trim()||null
+  };
+  const button=document.getElementById('feedbackSubmit');
+  const message=document.getElementById('feedbackStatus');
+  const inputs=[...feedbackForm.querySelectorAll('input,textarea')];
+  feedbackForm.dataset.saving='true';
+  button.disabled=true;button.textContent='Šalje se…';message.textContent='';
+  inputs.forEach(el=>el.disabled=true);
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  try{
+    const response=await fetch(endpoint.replace(/activity_match_responses$/,'activity_match_feedback'),{
+      method:'POST',
+      headers:{'apikey':publicKey,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify(payload),signal:controller.signal
+    });
+    if(!response.ok){
+      const error=await response.json().catch(()=>({}));
+      if(!(response.status===409 && error.code==='23505'))throw new Error('Feedback save failed');
+    }
+    feedbackForm.dataset.saved='true';
+    button.textContent='Poslano';
+    message.textContent='Hvala ti! Tvoje mišljenje je spremljeno.';
+  }catch(error){
+    button.disabled=false;button.textContent='Pošalji mišljenje';
+    inputs.forEach(el=>el.disabled=false);
+    message.textContent='Spremanje mišljenja nije potvrđeno. Pokušaj ponovno; tvoji odgovori su još ovdje.';
+  }finally{clearTimeout(timeout);feedbackForm.dataset.saving='false';}
+});
+
 renderStep();
 </script>
 </body>
