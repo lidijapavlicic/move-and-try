@@ -207,12 +207,14 @@
 
       <div class="step" data-step="1">
         <div class="kicker">2 / 8</div>
-        <h2>Kako se želiš osjećati nakon aktivnosti?</h2>
+        <h2>Kada poželiš isprobati nešto novo, što ti predstavlja najveći izazov?</h2>
         <div class="options">
-          <button class="option" data-key="feel" data-value="strong">Snažno i aktivno</button>
-          <button class="option" data-key="feel" data-value="proud">Ponosno jer sam probala nešto novo</button>
-          <button class="option" data-key="feel" data-value="calm">Mirnije i opuštenije</button>
-          <button class="option" data-key="feel" data-value="inspired">Inspirirano i kreativno</button>
+          <button type="button" class="option" data-key="barrier" data-value="no_ideas">Ne znam što bih uopće mogla probati.</button>
+          <button type="button" class="option" data-key="barrier" data-value="no_match">Ne znam koje bi mi aktivnosti odgovarale.</button>
+          <button type="button" class="option" data-key="barrier" data-value="no_location">Ne znam gdje mogu isprobati određenu aktivnost.</button>
+          <button type="button" class="option" data-key="barrier" data-value="missing_info">Nedostaju mi konkretne informacije o aktivnosti.</button>
+          <button type="button" class="option" data-key="barrier" data-value="first_step">Teško se odlučujem na prvi korak.</button>
+          <button type="button" class="option" data-key="barrier" data-value="no_difficulty">Nemam takvih poteškoća.</button>
         </div>
       </div>
 
@@ -374,42 +376,42 @@ const activities = [
     name:"Ženski boks",
     tags:["Aktivno","Izazov","Početnički"],
     desc:"Dobar izbor ako želiš energiju, osjećaj snage i jasan početnički format.",
-    score:a => (a.need==="energy"?3:0)+(a.feel==="strong"?3:0)+(a.need==="challenge"?2:0)+(a.first==="beginner"?1:0)+(a.first==="trial"?1:0)
+    score:a => (a.need==="energy"?3:0)+(a.need==="challenge"?2:0)+(a.first==="beginner"?1:0)+(a.first==="trial"?1:0)
   },
   {
     id:"pole-dance",
     name:"Pole dance",
     tags:["Aktivno","Novo iskustvo","Samopouzdanje"],
     desc:"Za osobu koja želi fizički izazov, nešto drukčije i osjećaj napretka.",
-    score:a => (a.need==="challenge"?3:0)+(a.feel==="proud"?3:0)+(a.need==="energy"?1:0)+(a.first==="clear"?1:0)+(a.first==="solo"?1:0)
+    score:a => (a.need==="challenge"?3:0)+(a.need==="energy"?1:0)+(a.first==="clear"?1:0)+(a.first==="solo"?1:0)
   },
   {
     id:"archery",
     name:"Streličarstvo",
     tags:["Fokus","Izazov","Drukčije"],
     desc:"Ako želiš izaći iz rutine bez klasičnog fitness formata i probati nešto neočekivano.",
-    score:a => (a.need==="challenge"?3:0)+(a.feel==="calm"?2:0)+(a.feel==="proud"?1:0)+(a.time==="medium"?1:0)+(a.first==="beginner"?1:0)
+    score:a => (a.need==="challenge"?3:0)+(a.time==="medium"?1:0)+(a.first==="beginner"?1:0)
   },
   {
     id:"natural-perfume",
     name:"Izrada prirodnog parfema",
     tags:["Kreativno","Mirnije","Iskustveno"],
     desc:"Za kreativni reset i iskustvo u kojem nešto izrađuješ vlastitim rukama.",
-    score:a => (a.need==="creative"?4:0)+(a.feel==="inspired"?3:0)+(a.need==="reset"?1:0)+(a.time==="medium"?1:0)
+    score:a => (a.need==="creative"?4:0)+(a.need==="reset"?1:0)+(a.time==="medium"?1:0)
   },
   {
     id:"mandala-art",
     name:"Mandala art",
     tags:["Kreativno","Opuštajuće","Početnički"],
     desc:"Ako tražiš mirniji odmak od rutine, kreativnost i nizak prag za prvi pokušaj.",
-    score:a => (a.need==="creative"?3:0)+(a.feel==="calm"?3:0)+(a.need==="reset"?2:0)+(a.first==="beginner"?1:0)
+    score:a => (a.need==="creative"?3:0)+(a.need==="reset"?2:0)+(a.first==="beginner"?1:0)
   },
   {
     id:"running",
     name:"Trčanje za početnike",
     tags:["Aktivno","Fleksibilno","Jednostavan početak"],
     desc:"Ako želiš kretanje uz malu logistiku, fleksibilno vrijeme i jednostavan prvi korak.",
-    score:a => (a.need==="energy"?3:0)+(a.feel==="strong"?2:0)+(a.time==="short"?2:0)+(a.budget==="free"?4:a.budget==="up_to_20"?2:0)+(a.first==="trial"?1:0)
+    score:a => (a.need==="energy"?3:0)+(a.time==="short"?2:0)+(a.budget==="free"?4:a.budget==="up_to_20"?2:0)+(a.first==="trial"?1:0)
   }
 ];
 
@@ -421,7 +423,7 @@ async function submitAnswers(){
     .slice(0,3);
   const payload={
     id:responseId, gender:answers.gender, age_group:answers.age_group, city:answers.city,
-    need:answers.need, feel:answers.feel, time_preference:answers.time, budget:answers.budget,
+    version:'prototype-v2', need:answers.need, barrier:answers.barrier, time_preference:answers.time, budget:answers.budget,
     first_priority:answers.first, recommendations:ranked.map(x=>x.id)
   };
   sending=true;
@@ -478,7 +480,7 @@ function showResults(ranked){
 
   document.getElementById('why').innerHTML =
     `<strong>Zašto ovi prijedlozi?</strong><br>
-     Prijedlozi su probno rangirani prema tvojim potrebama i osjećaju koji želiš postići, uz dio odgovora o vremenu, budžetu i prvom dolasku. Rekla si da ${firstText}. Demografski podaci služe istraživanju, a ne rangiranju aktivnosti.`;
+     Prijedlozi su probno rangirani prema tvojim potrebama, uz dio odgovora o vremenu, budžetu i prvom dolasku. Rekla si da ${firstText}. Odgovor o izazovima i demografski podaci služe istraživanju, a ne rangiranju aktivnosti.`;
   results.scrollIntoView({block:'start'});
 }
 renderStep();
