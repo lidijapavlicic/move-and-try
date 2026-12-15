@@ -1,0 +1,36 @@
+/* MOVE&TRY Calendar — shared web/app component */
+.mt-calendar{--cal-ink:#243022;--cal-line:#d5d5d0;--cal-green:#344630;--cal-paper:#f7f6f2;color:var(--cal-ink);background:var(--cal-paper);font:500 14px/1.6 Manrope,Arial,sans-serif;min-width:0}
+.mt-calendar *{box-sizing:border-box}
+.mt-cal-wrap{max-width:1120px;margin:auto;padding:clamp(20px,4vw,48px)}
+.mt-calendar h1,.mt-calendar h2,.mt-calendar h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.13;color:inherit;margin:0}
+.mt-calendar h1{font-size:clamp(42px,6vw,74px);margin:8px 0 12px}
+.mt-calendar h2{font-size:clamp(24px,3vw,34px)}
+.mt-calendar p{margin:0 0 14px}
+.mt-cal-kicker{font-size:10px;font-weight:800;letter-spacing:.14em;color:#626f5e}
+.mt-cal-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:22px;margin-top:24px;align-items:start}
+.mt-cal-panel{border:1px solid var(--cal-line);padding:clamp(15px,3vw,24px);background:#fff;min-width:0}
+.mt-cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.mt-calendar button,.mt-cal-link{font:700 12px/1.4 Manrope,Arial,sans-serif;border:1px solid var(--cal-line);background:#fff;color:var(--cal-ink);cursor:pointer;padding:9px 12px;border-radius:4px;text-decoration:none}
+.mt-cal-nav button{min-width:44px;min-height:44px;font-size:19px}
+.mt-calendar button[aria-pressed=true]{background:var(--cal-green);color:#fff;border-color:var(--cal-green)}
+.mt-calendar button:focus-visible,.mt-calendar a:focus-visible{outline:2px solid #728762;outline-offset:3px}
+.mt-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.mt-cal-weekday{font-size:10px;font-weight:800;color:#697269;padding:5px 0}
+.mt-cal-day{min-width:0;min-height:43px;display:grid;place-items:center;position:relative;font-size:12px!important;padding:4px!important}
+.mt-cal-day.has-events:after{content:'';position:absolute;bottom:4px;width:5px;height:5px;background:#627b56;border-radius:50%}
+.mt-cal-day[aria-pressed=true]:after{background:white}
+.mt-cal-day[aria-current=date]{box-shadow:inset 0 0 0 1px #627b56}
+.mt-cal-filter{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+.mt-cal-filter button{font-size:10px;padding:8px 10px}
+.mt-cal-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.mt-cal-item{border-top:1px solid var(--cal-line);padding:16px 0;display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px}
+.mt-cal-item:last-child{padding-bottom:0}
+.mt-cal-date{background:#e8ebe2;color:var(--cal-green);height:64px;text-align:center;display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:10px;text-transform:uppercase}
+.mt-cal-date strong{font:400 28px/1 Georgia,serif}
+.mt-cal-item h3{font-size:25px;margin:4px 0 8px;overflow-wrap:anywhere}
+.mt-cal-meta{font-size:11px;font-weight:700;color:#626f5e}
+.mt-cal-item p{font-size:13px;margin:6px 0 10px;overflow-wrap:anywhere}
+.mt-cal-link{display:inline-block;margin:4px 5px 0 0;color:var(--cal-ink)!important}
+.mt-cal-empty{color:#626f5e;border-top:1px solid var(--cal-line);padding-top:18px}
+.mt-cal-foot{border-top:1px solid var(--cal-line);margin-top:24px;padding-top:20px;font-size:13px}
+@media(max-width:720px){.mt-cal-layout{grid-template-columns:minmax(0,1fr)}.mt-cal-wrap{padding:20px 14px}.mt-cal-item h3{font-size:22px}}
