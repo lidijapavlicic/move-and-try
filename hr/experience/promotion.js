@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const campaign={enabled:true,endsAt:'2026-12-20T14:00:00+01:00'};
+const campaign={enabled:false,endsAt:'2026-12-20T14:00:00+01:00'};
 function mount(root=document,language='hr',inApp=false){
 const slot=inApp?root.querySelector('[data-experience-promo]'):document.getElementById('mt-experience-promo');
 if(!slot)return;
