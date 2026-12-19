@@ -278,13 +278,6 @@
       background: linear-gradient(0deg, rgba(247,247,242,.84), rgba(247,247,242,.06) 80%);
     }
 
-    .category-number {
-      font-size: 11px;
-      letter-spacing: .14em;
-      font-weight: 700;
-      margin-bottom: auto;
-    }
-
     .category strong {
       display: block;
       font-family: 'DM Serif Display', Georgia, serif;
@@ -1981,43 +1974,39 @@
 
         const descriptions =
           language === 'hr'
-            ? [
-                'Trči. Pleši. Penji se. Kreni.',
-                'Uči. Pitaj. Otkrij.',
-                'Stvaraj. Slikaj. Oblikuj.',
-                'Kreni drugim putem. Istraži.',
-                'Usudi se pokušati.',
-                'Zastani. Razgovaraj. Brini o sebi.'
-              ]
-            : [
-                'Run. Dance. Climb. Move.',
-                'Learn. Ask. Discover.',
-                'Make. Paint. Create.',
-                'Take a different path. Explore.',
-                'Dare to try.',
-                'Pause. Talk. Take care.'
-              ];
+            ? {
+                MOVE: 'Trči. Pleši. Penji se. Kreni.',
+                LEARN: 'Uči. Pitaj. Otkrij.',
+                CREATE: 'Stvaraj. Slikaj. Oblikuj.',
+                EXPLORE: 'Kreni drugim putem. Istraži.',
+                DARE: 'Usudi se pokušati.',
+                CARE: 'Zastani. Razgovaraj. Brini o sebi.'
+              }
+            : {
+                MOVE: 'Run. Dance. Climb. Move.',
+                LEARN: 'Learn. Ask. Discover.',
+                CREATE: 'Make. Paint. Create.',
+                EXPLORE: 'Take a different path. Explore.',
+                DARE: 'Dare to try.',
+                CARE: 'Pause. Talk. Take care.'
+              };
 
         return `
           <div class="categories">
             ${CATEGORY_DATA.map(
-              (category, index) => `
+              category => `
                 <a
                   class="category"
                   href="${language === 'hr' ? category.hr : category.en}?source=moveandtry-app"
                   style="--category-image:url('${category.image}')"
                   aria-label="${escapeHTML(t.openCategory)}: ${category.id}"
                 >
-                  <span class="category-number">
-                    ${String(index + 1).padStart(2, '0')}
-                  </span>
-
                   <strong>
                     ${category.id}
                   </strong>
 
                   <small>
-                    ${escapeHTML(descriptions[index])}
+                    ${escapeHTML(descriptions[category.id])}
                   </small>
 
                   <span class="category-action">
