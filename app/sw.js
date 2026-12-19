@@ -5,7 +5,7 @@
 // Scope: /app/
 // Push notifications and local notification history.
 
-const CACHE_NAME = 'moveandtry-public-app-shell-v5';
+const CACHE_NAME = 'moveandtry-public-app-shell-v6';
 const CACHE_PREFIX = 'moveandtry-public-app-';
 const APP_SHELL = ['/app/', '/app/index.html', '/app/saved.js?v=1', '/app/experience/screen.js?v=2', '/app/december.js?v=2'];
 
@@ -19,7 +19,7 @@ const MAX_HISTORY = 100;
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
+      .then(cache => cache.addAll(APP_SHELL.map(path => new Request(path, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -60,7 +60,7 @@ self.addEventListener('fetch', event => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).catch(async () =>
+      fetch(request, { cache: 'no-cache' }).catch(async () =>
         (await caches.match('/app/index.html')) ||
         Response.error()
       )
