@@ -1,12 +1,12 @@
 (() => {
 'use strict';
-const campaign={enabled:false,endsAt:'2026-12-20T14:00:00+01:00'};
+const campaign={enabled:true,endsAt:'2026-12-29T17:00:00+01:00'};
 function mount(root=document,language='hr',inApp=false){
 const slot=inApp?root.querySelector('[data-experience-promo]'):document.getElementById('mt-experience-promo');
 if(!slot)return;
-if(language!=='hr'||!campaign.enabled||Date.now()>=Date.parse(campaign.endsAt)){slot.hidden=true;slot.replaceChildren();return;}
-const event=inApp?'/app/experience/?event=one-different-kind-of-day':'/hr/experience/one-different-kind-of-day.html',overview=inApp?'/app/experience/':'/hr/experience/';
-slot.innerHTML='<section class="mt-exp-promo" aria-label="Aktualno MOVE&amp;TRY Experience događanje"><div class="mt-exp-inner"><div class="mt-exp-copy"><p class="mt-exp-label">NOVO NA MOVE&amp;TRY-U · EXPERIENCE</p><h2>Jedan drugačiji đir.</h2><p class="mt-exp-theme">CONNECT · FEEL · CREATE</p><p class="mt-exp-description">Jedno prosinačko poslijepodne. Šetnja gradom, nova poznanstva, pokret, ples i kreativnost uz autorsku radionicu Lucije Medved.</p><p class="mt-exp-meta">20. prosinca 2026. · Zagreb · 14–19 h · 80 €</p><div class="mt-exp-actions"><a class="mt-exp-primary" href="'+event+'">OTKRIJ I PRIJAVI SE →</a><a class="mt-exp-secondary" href="'+overview+'">O EXPERIENCEU →</a></div></div><div class="mt-exp-art" aria-hidden="true"><span>Poveži se.<br>Osjeti.<br>Stvaraj.</span></div></div></section>';
+if(inApp||language!=='hr'||!campaign.enabled||Date.now()>=Date.parse(campaign.endsAt)){slot.hidden=true;slot.replaceChildren();return;}
+const event='/hr/letter-to-yourself.html',overview='/hr/december.html';
+slot.innerHTML='<section class="mt-exp-promo" aria-label="Aktualno MOVE&amp;TRY događanje"><div class="mt-exp-inner"><div class="mt-exp-copy"><p class="mt-exp-label">MOVE&amp;TRY · 29. PROSINCA</p><h2>Pismo sebi.</h2><p class="mt-exp-theme">MOVE&amp;TRY · DANAS I SUTRA</p><p class="mt-exp-description">Upoznaj MOVE&amp;TRY uživo! Jedno opušteno blagdansko druženje, razgovori o novim iskustvima i mali trenutak za pismo koje pišeš sebi. Bez obveze da ga dijeliš s drugima.</p><p class="mt-exp-meta">29. prosinca 2026. · Filteraj, Zagreb · 17:00–19:30 · Besplatno uz prijavu</p><div class="mt-exp-actions"><a class="mt-exp-primary" href="'+event+'">OTKRIJ DOGAĐANJE →</a><a class="mt-exp-secondary" href="'+overview+'">PROSINAC NA MOVE&amp;TRY-U →</a></div></div><div class="mt-exp-art" aria-hidden="true"><span>Pismo koje<br>ostaje tvoje.</span></div></div></section>';
 slot.hidden=false;
 }
 window.MoveTryExperiencePromo={mount};
