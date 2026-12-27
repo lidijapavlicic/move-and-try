@@ -1,6 +1,9 @@
 (() => {
   'use strict';
-  const hr = document.documentElement.lang === 'hr';
+  function mount(root, options = {}) {
+  if (!root || !root.querySelector('#cal-grid')) return;
+  const hr = (options.language || document.documentElement.lang) === 'hr';
+  const syncURL = options.syncURL !== false;
   const locale = hr ? 'hr-HR' : 'en-GB';
   const t = hr ? {
     loading: 'Učitavanje kalendara…', error: 'Kalendar se nije učitao. Pokušaj osvježiti stranicu.',
@@ -15,7 +18,7 @@
     emptyDay: 'No events have been announced for this date.',
     more: 'Details and registration', allMonth: 'Show the full month', event: 'events', both: 'MOVE&TRY · NEXT'
   };
-  const $ = id => document.getElementById(id);
+  const $ = id => root.querySelector('#' + id);
   const el = (tag, cls, content) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -43,11 +46,11 @@
   const monthFormat = new Intl.DateTimeFormat(locale, {month:'long',year:'numeric',timeZone:'UTC'});
   const dayFormat = new Intl.DateTimeFormat(locale, {weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
   const allowed = new Set(['all','main','next']);
-  const initial = new URL(location.href).searchParams.get('audience');
+  const initial = options.audience || (syncURL ? new URL(location.href).searchParams.get('audience') : 'all');
   let audience = allowed.has(initial) ? initial : 'all';
   let cursor = date(today.getUTCFullYear(),today.getUTCMonth());
   let selected = null, events = [], state = 'loading';
-  const filters = [...document.querySelectorAll('[data-audience-filter]')];
+  const filters = [...root.querySelectorAll('[data-audience-filter]')];
   const visible = () => events.filter(e => audience === 'all' || e.audience === 'both' || e.audience === audience);
   function renderDetails() {
     const panel = $('cal-events');
@@ -82,7 +85,8 @@
     }
   }
   function render() {
-    document.body.dataset.audience = audience;
+    if (!root.isConnected) return;
+    root.dataset.audience = audience;
     filters.forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.audienceFilter === audience)));
     $('cal-month-title').textContent = monthFormat.format(cursor);
     const grid = $('cal-grid');
@@ -117,9 +121,11 @@
   $('cal-today').addEventListener('click',() => { cursor = date(today.getUTCFullYear(),today.getUTCMonth()); selected = key(today); render(); });
   filters.forEach(btn => btn.addEventListener('click',() => {
     audience = btn.dataset.audienceFilter;
-    const url = new URL(location.href);
-    if (audience === 'all') url.searchParams.delete('audience'); else url.searchParams.set('audience',audience);
-    history.replaceState(null,'',url);
+    if (syncURL) {
+      const url = new URL(location.href);
+      if (audience === 'all') url.searchParams.delete('audience'); else url.searchParams.set('audience',audience);
+      history.replaceState(null,'',url);
+    }
     render();
   }));
   render();
@@ -135,4 +141,7 @@
     }).sort((a,b) => a.date.localeCompare(b.date) || str(a.time).localeCompare(str(b.time)));
     state = 'ready'; render();
   }).catch(() => { state = 'error'; render(); });
+  }
+  window.MoveTryCalendar = { mount };
+  if (document.getElementById('cal-grid')) mount(document.body);
 })();
