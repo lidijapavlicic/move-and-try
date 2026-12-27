@@ -1345,7 +1345,8 @@
   <link rel="stylesheet" href="/consent.css">
   <link rel="stylesheet" href="/app/notifications.css">
 <link rel="stylesheet" href="/workshops.css">
-<style>.bottom button[hidden]{display:none!important}.bottom button{overflow-wrap:anywhere}</style></head>
+<style>.bottom button[hidden]{display:none!important}.bottom button{overflow-wrap:anywhere}</style>  <link rel="stylesheet" href="/app/calendar.css?v=1">
+</head>
 
 <body>
 
@@ -1606,6 +1607,7 @@
   <script src="/app/december.js?v=2"></script>
   <script src="/app/saved.js?v=1"></script>
   <script src="/app/experience/screen.js?v=2"></script>
+  <script src="/calendar/calendar.js?v=2"></script>
   <script>
     if (!window.MT_BROWSER_MODE) (() => {
       'use strict';
@@ -2099,6 +2101,7 @@
         const t = translations();
 
         return `
+          <div class="app-calendar-shortcut"><a href="/app/?tab=calendar" data-open-tab="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>${language === 'hr' ? 'KALENDAR' : 'CALENDAR'}</span></a></div>
           <section class="intro">
             <div class="eyebrow">
               MOVE&TRY
@@ -2168,6 +2171,44 @@
                 ↗
               </span>
             </a>
+          </section>
+        `;
+      }
+
+      function renderCalendar() {
+        const hr = language === 'hr';
+        const label = hr ? 'Kalendar' : 'Calendar';
+        const weekdays = hr ? ['PON','UTO','SRI','ČET','PET','SUB','NED'] : ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+        const unavailable = hr ? 'Kalendar se nije učitao. Pokušaj ponovno uz internetsku vezu.' : 'The calendar could not load. Try again with an internet connection.';
+        return `
+          <section class="app-calendar" data-audience="all">
+            <a class="app-calendar-back" href="/app/" data-open-tab="home">← ${hr ? 'Početna' : 'Home'}</a>
+            <div class="cal-intro"><h1>${label}</h1><p>${hr ? 'Radionice, druženja i nova iskustva na MOVE&amp;TRY-u i NEXT-u.' : 'Workshops, gatherings and new experiences on MOVE&amp;TRY and NEXT.'}</p></div>
+            <div class="cal-filters" role="group" aria-label="${hr ? 'Odaberi platformu' : 'Choose a platform'}">
+              <button type="button" class="cal-filter" data-audience-filter="all" aria-pressed="true">${hr ? 'Svi' : 'All'}</button>
+              <button type="button" class="cal-filter" data-audience-filter="main" aria-pressed="false">MOVE&amp;TRY</button>
+              <button type="button" class="cal-filter" data-audience-filter="next" aria-pressed="false">NEXT</button>
+            </div>
+            <div class="cal-layout">
+              <section class="cal-panel" aria-label="${label}">
+                <div class="cal-monthbar">
+                  <h2 id="cal-month-title" aria-live="polite"></h2>
+                  <div class="cal-controls">
+                    <button type="button" class="cal-control cal-control--today" id="cal-today">${hr ? 'Danas' : 'Today'}</button>
+                    <button type="button" class="cal-control" id="cal-prev" aria-label="${hr ? 'Prethodni mjesec' : 'Previous month'}">‹</button>
+                    <button type="button" class="cal-control" id="cal-next" aria-label="${hr ? 'Sljedeći mjesec' : 'Next month'}">›</button>
+                  </div>
+                </div>
+                <div class="cal-weekdays">${weekdays.map(d => '<span>' + d + '</span>').join('')}</div>
+                <div class="cal-grid" id="cal-grid"></div>
+                <div class="cal-legend"><span><i class="cal-dot"></i>MOVE&amp;TRY</span><span><i class="cal-dot cal-dot--next"></i>NEXT</span></div>
+              </section>
+              <section class="cal-panel cal-details" aria-live="polite">
+                <p class="cal-eyebrow" id="cal-details-label"></p>
+                <h2 id="cal-details-title">${label}</h2>
+                <div id="cal-events"><p class="cal-empty">${window.MoveTryCalendar ? (hr ? 'Učitavanje kalendara…' : 'Loading calendar…') : unavailable}</p></div>
+              </section>
+            </div>
           </section>
         `;
       }
@@ -3036,6 +3077,7 @@
       function render() {
         const content = {
           home: renderHome,
+          calendar: renderCalendar,
           explore: renderExplore,
           where: renderWhere,
           journal: renderJournal,
@@ -3054,13 +3096,14 @@
         window.MoveTrySaved.mount(view, language, render);
         window.MoveTryWorkshops?.mount(view);
         window.MoveTryExperiencePromo?.mount(view, language, true);
+        if (activeTab === "calendar") window.MoveTryCalendar?.mount(view.querySelector(".app-calendar"), { language, syncURL: false });
         if (activeTab === "december") window.MoveTryDecember.mount(view, language);
         if (activeTab === "experience") window.MoveTryExperience.mount(view, experienceEvent, experienceHash, openExperience, () => setTab("explore"));
 
         navButtons.forEach(button => {
           if (
             button.dataset.tab ===
-            (activeTab === "december" ? "home" : activeTab === "experience" ? "explore" : activeTab === "talks" ? "journal" : activeTab)
+            (activeTab === "december" || activeTab === "calendar" ? "home" : activeTab === "experience" ? "explore" : activeTab === "talks" ? "journal" : activeTab)
           ) {
             button.setAttribute(
               'aria-current',
@@ -4392,6 +4435,7 @@
           'journal',
           'saved',
           'december',
+          'calendar',
           'experience',
           'talks'
         ].includes(initialTab)
