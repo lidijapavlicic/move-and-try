@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar | MOVE&amp;TRY</title>
+  <meta name="description" content="Workshops, gatherings and new experiences on MOVE&TRY and NEXT, in one place.">
+  <link rel="canonical" href="https://moveandtry.com/calendar.html">
+  <link rel="alternate" hreflang="hr" href="https://moveandtry.com/hr/calendar.html">
+  <link rel="alternate" hreflang="en" href="https://moveandtry.com/calendar.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/calendar/calendar.css?v=1">
+  <script defer src="/calendar/calendar.js?v=1"></script>
+</head>
+<body data-audience="all">
+  <header class="cal-header">
+    <div class="cal-header-inner">
+      <a class="cal-brand" href="/"><img src="/images/move-and-try-logo.png" alt="MOVE&amp;TRY"></a>
+      <nav class="cal-nav" aria-label="Navigation">
+        <a class="cal-home-link" href="/">MOVE&amp;TRY ↗</a>
+        <a href="/next/">NEXT ↗</a>
+        <a href="/hr/calendar.html" lang="hr">HR</a>
+      </nav>
+    </div>
+  </header>
+  <main class="cal-shell">
+    <div class="cal-intro"><h1>Calendar</h1><p>Workshops, gatherings and new experiences on MOVE&TRY and NEXT, in one place.</p></div>
+    <div class="cal-filters" role="group" aria-label="Choose a platform">
+      <button type="button" class="cal-filter" data-audience-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="cal-filter" data-audience-filter="main" aria-pressed="false">MOVE&amp;TRY</button>
+      <button type="button" class="cal-filter" data-audience-filter="next" aria-pressed="false">NEXT</button>
+    </div>
+    <div class="cal-layout">
+      <section class="cal-panel" aria-label="Calendar">
+        <div class="cal-monthbar">
+          <h2 id="cal-month-title" aria-live="polite"></h2>
+          <div class="cal-controls">
+            <button type="button" class="cal-control cal-control--today" id="cal-today">Today</button>
+            <button type="button" class="cal-control" id="cal-prev" aria-label="Previous month">‹</button>
+            <button type="button" class="cal-control" id="cal-next" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div class="cal-weekdays"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-legend"><span><i class="cal-dot"></i>MOVE&amp;TRY</span><span><i class="cal-dot cal-dot--next"></i>NEXT</span></div>
+      </section>
+      <section class="cal-panel cal-details" aria-live="polite">
+        <p class="cal-eyebrow" id="cal-details-label"></p>
+        <h2 id="cal-details-title">Calendar</h2>
+        <div id="cal-events"><p class="cal-empty">Loading calendar…</p></div>
+      </section>
+    </div>
+    <noscript><p>Enable JavaScript to view the calendar.</p></noscript>
+  </main>
+  <footer class="cal-footer">MOVE&amp;TRY · NEXT</footer>
+</body>
+</html>
