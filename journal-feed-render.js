@@ -153,6 +153,15 @@
           button.setAttribute('aria-pressed','false');
           nav.append(button);
         }
+        // Keep the editorial column order identical in HR and EN.
+        const order=['all','beyond-digital','nikolina','lidija'];
+        const rank=button=>{
+          const index=order.indexOf(button.dataset.column);
+          return index===-1?order.length:index;
+        };
+        [...nav.querySelectorAll('[data-column]')]
+          .sort((a,b)=>rank(a)-rank(b))
+          .forEach(button=>nav.append(button));
       }
       window.MoveTryJournalAddedColumnNames=added.names;
       window.MoveTryJournalAddedColumnProfiles=added.profiles;
