@@ -1,0 +1,51 @@
+/* Calendar shortcut below the existing site navigation. */
+.mt-calendar-entry-row {
+  --mt-cal-entry-ink: #1f2a18;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 53px;
+  padding: 8px clamp(16px, 3vw, 40px);
+  background: #f7f6f2;
+  border-bottom: 1px solid #d5d6cd;
+}
+.mt-calendar-entry-row--next {
+  --mt-cal-entry-ink: #173455;
+  background: #f8f5ef;
+  border-color: #c4cbd1;
+}
+.mt-calendar-entry-row .mt-calendar-entry-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 8px 15px;
+  color: var(--mt-cal-entry-ink);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font: 800 11px/1.35 "Manrope", system-ui, sans-serif;
+  letter-spacing: .095em;
+  text-decoration: none;
+  transition: color .18s ease, background .18s ease;
+}
+.mt-calendar-entry-row--next .mt-calendar-entry-link { border-radius: 6px; }
+.mt-calendar-entry-link svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.mt-calendar-entry-row .mt-calendar-entry-link:hover {
+  color: #fff;
+  background: var(--mt-cal-entry-ink);
+}
+.mt-calendar-entry-row .mt-calendar-entry-link:focus-visible {
+  outline: 3px solid #b88946;
+  outline-offset: 3px;
+}
+@media (max-width: 768px) {
+  .mt-calendar-entry-row { padding: 7px 16px; }
+  .mt-calendar-entry-row .mt-calendar-entry-link { min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-calendar-entry-row .mt-calendar-entry-link { transition: none; }
+}
