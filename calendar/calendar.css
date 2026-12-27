@@ -20,7 +20,7 @@ body[data-audience="next"] {
   --selected: #e7eff4;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Manrope, system-ui, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
 a { color: inherit; }
 button, select { font: inherit; }
 button { cursor: pointer; }
@@ -41,7 +41,7 @@ button { cursor: pointer; }
 .cal-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .cal-shell { max-width: 1200px; margin: auto; padding: 46px 32px 64px; }
 .cal-intro { margin-bottom: 28px; }
-.cal-intro h1 { font: 400 clamp(54px,8vw,91px)/1.04 "DM Serif Display", Georgia, serif; margin: 0 0 12px; letter-spacing: -.025em; }
+.cal-intro h1 { font: 400 clamp(54px,8vw,91px)/1.04 Georgia, serif; margin: 0 0 12px; letter-spacing: -.025em; }
 .cal-intro p { margin: 0; color: var(--muted); font-size: 16px; max-width: 55ch; }
 .cal-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 22px; }
 .cal-filter {
@@ -58,7 +58,7 @@ button { cursor: pointer; }
 .cal-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); align-items: start; gap: 24px; }
 .cal-panel { background: var(--surface); border: 1px solid var(--line); min-width: 0; }
 .cal-monthbar { padding: 18px 21px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.cal-monthbar h2, .cal-details h2 { font: 400 clamp(23px,3vw,34px)/1.12 "DM Serif Display",Georgia,serif; margin: 0; }
+.cal-monthbar h2, .cal-details h2 { font: 400 clamp(23px,3vw,34px)/1.12 Georgia,serif; margin: 0; }
 .cal-controls { display: flex; gap: 6px; align-items: center; }
 .cal-control { border: 1px solid var(--line); background: var(--surface); color: var(--ink); min-width: 36px; min-height: 36px; padding: 0 9px; font-size: 18px; }
 .cal-control:hover { border-color: var(--ink); }
@@ -88,7 +88,7 @@ button { cursor: pointer; }
 .cal-details h2 { margin: 0 0 22px; }
 .cal-empty { margin: 0; padding: 17px 0 3px; color: var(--muted); border-top: 1px solid var(--line); font-size: 15px; }
 .cal-event { padding: 20px 0 4px; margin-bottom: 16px; border-top: 1px solid var(--line); }
-.cal-event h3 { font: 400 30px/1.15 "DM Serif Display",Georgia,serif; margin: 5px 0 12px; overflow-wrap: anywhere; }
+.cal-event h3 { font: 400 30px/1.15 Georgia,serif; margin: 5px 0 12px; overflow-wrap: anywhere; }
 .cal-event img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 14px; }
 .cal-meta { white-space: pre-line; font-size: 13px; font-weight: 650; margin: 0 0 12px; overflow-wrap: anywhere; }
 .cal-desc { color: var(--muted); font-size: 14px; margin: 0 0 16px; overflow-wrap: anywhere; }
@@ -118,4 +118,30 @@ button { cursor: pointer; }
   .cal-controls { gap: 4px; }
   .cal-day { min-height: 59px; }
   .cal-day .cal-mark { font-size: 8px; padding: 3px 2px; }
+}
+
+/* NEXT view uses its own logo without changing the shared data or route. */
+.cal-brand--next { display: none; }
+body[data-audience="next"] .cal-brand--main { display: none; }
+body[data-audience="next"] .cal-brand--next { display: inline-flex; min-width: 0; }
+.cal-brand--next img { width: min(230px, 42vw); height: auto; }
+.cal-marks { display: flex; flex-direction: column; min-width: 0; width: 100%; gap: 4px; }
+.cal-mark--both { background: linear-gradient(90deg,#e5e9dd 50%,#e0e9ef 50%); color: var(--ink); }
+.cal-details h2 { scroll-margin-top: 20px; }
+.cal-footer a { color: inherit; margin-inline-start: 10px; text-underline-offset: 3px; }
+@media (max-width: 820px) {
+  .cal-day { align-items: center; padding: 6px 2px; min-height: 60px; }
+  .cal-marks { justify-content: center; align-items: center; flex-direction: row; gap: 3px; }
+  .cal-day .cal-mark { display: block; padding: 0; width: 8px; height: 8px; font-size: 0; border-radius: 50%; background: #536041; flex-shrink: 0; }
+  .cal-day .cal-mark--next { background: #335b70; }
+  .cal-day .cal-mark--both { background: linear-gradient(90deg,#536041 50%,#335b70 50%); }
+  .cal-day .cal-mark--more { background: var(--muted); font-size: 9px; color: white; width: auto; min-width: 14px; height: 14px; padding: 0 2px; line-height: 14px; text-align:center; }
+  .cal-num { font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .cal-nav .cal-home-link { display: inline; }
+  .cal-header-inner { flex-wrap: wrap; }
+  .cal-brand--next img { width: min(175px,45vw); }
+  .cal-intro h1 { font-size: clamp(42px,12vw,54px); }
+  .cal-monthbar { flex-wrap: wrap; }
 }
