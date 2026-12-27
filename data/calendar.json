@@ -1,4 +1,239 @@
 {
   "version": 1,
-  "events": []
+  "events": [
+    {
+      "id": "lumos-5-6-2027-01-30",
+      "published": true,
+      "date": "2027-01-30",
+      "audience": "next",
+      "title": {
+        "hr": "Lumos – razvojne radionice za učenike 5. i 6. razreda",
+        "en": "Lumos – developmental workshops for grades 5 and 6"
+      },
+      "type": "workshop",
+      "time": "10:00–12:00",
+      "organizer": "Lumos",
+      "location": {
+        "hr": "U prostoru Lumosa",
+        "en": "At Lumos premises"
+      },
+      "price": {
+        "hr": "120 € za cijeli ciklus (4 susreta)",
+        "en": "€120 for the full programme (4 sessions)"
+      },
+      "description": {
+        "hr": "1. od 4 susreta. Komunikacija, prijateljstvo i snalaženje u vršnjačkim odnosima. Voditeljica: Ana Damjanović.",
+        "en": "Session 1 of 4. Communication, friendship and navigating peer relationships. Programme facilitator: Ana Damjanović."
+      },
+      "url": "/next/where-to-try/lumos-5-6.html"
+    },
+    {
+      "id": "lumos-5-6-2027-02-06",
+      "published": true,
+      "date": "2027-02-06",
+      "audience": "next",
+      "title": {
+        "hr": "Lumos – razvojne radionice za učenike 5. i 6. razreda",
+        "en": "Lumos – developmental workshops for grades 5 and 6"
+      },
+      "type": "workshop",
+      "time": "10:00–12:00",
+      "organizer": "Lumos",
+      "location": {
+        "hr": "U prostoru Lumosa",
+        "en": "At Lumos premises"
+      },
+      "price": {
+        "hr": "120 € za cijeli ciklus (4 susreta)",
+        "en": "€120 for the full programme (4 sessions)"
+      },
+      "description": {
+        "hr": "2. od 4 susreta. Komunikacija, prijateljstvo i snalaženje u vršnjačkim odnosima. Voditeljica: Ana Damjanović.",
+        "en": "Session 2 of 4. Communication, friendship and navigating peer relationships. Programme facilitator: Ana Damjanović."
+      },
+      "url": "/next/where-to-try/lumos-5-6.html"
+    },
+    {
+      "id": "lumos-5-6-2027-02-13",
+      "published": true,
+      "date": "2027-02-13",
+      "audience": "next",
+      "title": {
+        "hr": "Lumos – razvojne radionice za učenike 5. i 6. razreda",
+        "en": "Lumos – developmental workshops for grades 5 and 6"
+      },
+      "type": "workshop",
+      "time": "10:00–12:00",
+      "organizer": "Lumos",
+      "location": {
+        "hr": "U prostoru Lumosa",
+        "en": "At Lumos premises"
+      },
+      "price": {
+        "hr": "120 € za cijeli ciklus (4 susreta)",
+        "en": "€120 for the full programme (4 sessions)"
+      },
+      "description": {
+        "hr": "3. od 4 susreta. Komunikacija, prijateljstvo i snalaženje u vršnjačkim odnosima. Voditeljica: Ana Damjanović.",
+        "en": "Session 3 of 4. Communication, friendship and navigating peer relationships. Programme facilitator: Ana Damjanović."
+      },
+      "url": "/next/where-to-try/lumos-5-6.html"
+    },
+    {
+      "id": "lumos-5-6-2027-02-20",
+      "published": true,
+      "date": "2027-02-20",
+      "audience": "next",
+      "title": {
+        "hr": "Lumos – razvojne radionice za učenike 5. i 6. razreda",
+        "en": "Lumos – developmental workshops for grades 5 and 6"
+      },
+      "type": "workshop",
+      "time": "10:00–12:00",
+      "organizer": "Lumos",
+      "location": {
+        "hr": "U prostoru Lumosa",
+        "en": "At Lumos premises"
+      },
+      "price": {
+        "hr": "120 € za cijeli ciklus (4 susreta)",
+        "en": "€120 for the full programme (4 sessions)"
+      },
+      "description": {
+        "hr": "4. od 4 susreta. Komunikacija, prijateljstvo i snalaženje u vršnjačkim odnosima. Voditeljica: Ana Damjanović.",
+        "en": "Session 4 of 4. Communication, friendship and navigating peer relationships. Programme facilitator: Ana Damjanović."
+      },
+      "url": "/next/where-to-try/lumos-5-6.html"
+    },
+    {
+      "id": "lumos-8-2027-03-06",
+      "published": true,
+      "date": "2027-03-06",
+      "audience": "next",
+      "title": {
+        "hr": "Lumos – razvojne radionice za učenike 8. razreda",
+        "en": "Lumos – developmental workshops for grade 8"
+      },
+      "type": "workshop",
+      "time": "10:00–12:00",
+      "organizer": "Lumos",
+      "location": {
+        "hr": "U prostoru Lumosa",
+        "en": "At Lumos premises"
+      },
+      "price": {
+        "hr": "150 € za cijeli ciklus (5 susreta)",
+        "en": "€150 for the full programme (5 sessions)"
+      },
+      "description": {
+        "hr": "1. od 5 susreta. Sljedeća stanica: srednja! Voditeljica: Ana Damjanović.",
+        "en": "Session 1 of 5. Next stop: secondary school! Programme facilitator: Ana Damjanović."
+      },
+      "url": "/next/where-to-try/lumos-8.html"
+    },
+    {
+      "id": "lumos-8-2027-03-13",
+      "published": true,
+      "date": "2027-03-13",
+      "audience": "next",
+      "title": {
+        "hr": "Lumos – razvojne radionice za učenike 8. razreda",
+        "en": "Lumos – developmental workshops for grade 8"
+      },
+      "type": "workshop",
+      "time": "10:00–12:00",
+      "organizer": "Lumos",
+      "location": {
+        "hr": "U prostoru Lumosa",
+        "en": "At Lumos premises"
+      },
+      "price": {
+        "hr": "150 € za cijeli ciklus (5 susreta)",
+        "en": "€150 for the full programme (5 sessions)"
+      },
+      "description": {
+        "hr": "2. od 5 susreta. Sljedeća stanica: srednja! Voditeljica: Ana Damjanović.",
+        "en": "Session 2 of 5. Next stop: secondary school! Programme facilitator: Ana Damjanović."
+      },
+      "url": "/next/where-to-try/lumos-8.html"
+    },
+    {
+      "id": "lumos-8-2027-03-20",
+      "published": true,
+      "date": "2027-03-20",
+      "audience": "next",
+      "title": {
+        "hr": "Lumos – razvojne radionice za učenike 8. razreda",
+        "en": "Lumos – developmental workshops for grade 8"
+      },
+      "type": "workshop",
+      "time": "10:00–12:00",
+      "organizer": "Lumos",
+      "location": {
+        "hr": "U prostoru Lumosa",
+        "en": "At Lumos premises"
+      },
+      "price": {
+        "hr": "150 € za cijeli ciklus (5 susreta)",
+        "en": "€150 for the full programme (5 sessions)"
+      },
+      "description": {
+        "hr": "3. od 5 susreta. Sljedeća stanica: srednja! Voditeljica: Ana Damjanović.",
+        "en": "Session 3 of 5. Next stop: secondary school! Programme facilitator: Ana Damjanović."
+      },
+      "url": "/next/where-to-try/lumos-8.html"
+    },
+    {
+      "id": "lumos-8-2027-04-03",
+      "published": true,
+      "date": "2027-04-03",
+      "audience": "next",
+      "title": {
+        "hr": "Lumos – razvojne radionice za učenike 8. razreda",
+        "en": "Lumos – developmental workshops for grade 8"
+      },
+      "type": "workshop",
+      "time": "10:00–12:00",
+      "organizer": "Lumos",
+      "location": {
+        "hr": "U prostoru Lumosa",
+        "en": "At Lumos premises"
+      },
+      "price": {
+        "hr": "150 € za cijeli ciklus (5 susreta)",
+        "en": "€150 for the full programme (5 sessions)"
+      },
+      "description": {
+        "hr": "4. od 5 susreta. Sljedeća stanica: srednja! Voditeljica: Ana Damjanović.",
+        "en": "Session 4 of 5. Next stop: secondary school! Programme facilitator: Ana Damjanović."
+      },
+      "url": "/next/where-to-try/lumos-8.html"
+    },
+    {
+      "id": "lumos-8-2027-04-10",
+      "published": true,
+      "date": "2027-04-10",
+      "audience": "next",
+      "title": {
+        "hr": "Lumos – razvojne radionice za učenike 8. razreda",
+        "en": "Lumos – developmental workshops for grade 8"
+      },
+      "type": "workshop",
+      "time": "10:00–12:00",
+      "organizer": "Lumos",
+      "location": {
+        "hr": "U prostoru Lumosa",
+        "en": "At Lumos premises"
+      },
+      "price": {
+        "hr": "150 € za cijeli ciklus (5 susreta)",
+        "en": "€150 for the full programme (5 sessions)"
+      },
+      "description": {
+        "hr": "5. od 5 susreta. Sljedeća stanica: srednja! Voditeljica: Ana Damjanović.",
+        "en": "Session 5 of 5. Next stop: secondary school! Programme facilitator: Ana Damjanović."
+      },
+      "url": "/next/where-to-try/lumos-8.html"
+    }
+  ]
 }
