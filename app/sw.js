@@ -5,9 +5,9 @@
 // Scope: /app/
 // Push notifications and local notification history.
 
-const CACHE_NAME = 'moveandtry-public-app-shell-v6';
+const CACHE_NAME = 'moveandtry-public-app-shell-v7';
 const CACHE_PREFIX = 'moveandtry-public-app-';
-const APP_SHELL = ['/app/', '/app/index.html', '/app/saved.js?v=1', '/app/experience/screen.js?v=2', '/app/december.js?v=2'];
+const APP_SHELL = ['/app/', '/app/index.html', '/app/saved.js?v=1', '/app/experience/screen.js?v=2', '/app/december.js?v=2', '/app/calendar.css?v=1', '/calendar/calendar.js?v=2'];
 
 const DB_NAME = 'moveandtry-app-notifications';
 const DB_VERSION = 1;
@@ -48,7 +48,7 @@ self.addEventListener('fetch', event => {
   if (
     request.method !== 'GET' ||
     url.origin !== self.location.origin ||
-    !url.pathname.startsWith('/app/')
+    (!url.pathname.startsWith('/app/') && url.pathname + url.search !== '/calendar/calendar.js?v=2')
   ) {
     return;
   }
