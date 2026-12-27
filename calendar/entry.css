@@ -49,3 +49,66 @@
 @media (prefers-reduced-motion: reduce) {
   .mt-calendar-entry-row .mt-calendar-entry-link { transition: none; }
 }
+
+/* MOVE&TRY NEXT entry, shown only on the main site's homepages. */
+.mt-calendar-entry-row--with-next {
+  justify-content: space-between;
+  gap: 12px;
+}
+.mt-calendar-entry-row--with-next .mt-next-entry-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 11px;
+  box-sizing: border-box;
+  border: 1px solid #173455;
+  border-radius: 2px;
+  color: #173455;
+  text-decoration: none;
+  background: transparent;
+  transition: background .18s ease;
+}
+.mt-next-entry-link img {
+  display: block;
+  width: clamp(110px, 30vw, 155px);
+  max-width: 100%;
+  height: auto;
+  flex: 0 1 auto;
+  object-fit: contain;
+}
+.mt-next-entry-link svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+.mt-calendar-entry-row--with-next .mt-next-entry-link:hover {
+  background: #e8ebee;
+}
+.mt-calendar-entry-row--with-next .mt-next-entry-link:focus-visible {
+  outline: 3px solid #b88946;
+  outline-offset: 3px;
+}
+.mt-calendar-entry-row--with-next .mt-calendar-entry-link {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+@media (max-width: 360px) {
+  .mt-calendar-entry-row--with-next {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .mt-calendar-entry-row--with-next .mt-next-entry-link {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .mt-calendar-entry-row--with-next .mt-calendar-entry-link {
+    padding-inline: 9px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-calendar-entry-row--with-next .mt-next-entry-link { transition: none; }
+}
