@@ -844,7 +844,8 @@ loadLatestUpdate();
         {key:"where",href:prefix+"#where-to-try",label:hr?"GDJE PROBATI":"WHERE TO TRY"},
         {key:"app",href:prefix+"#move-try-app",label:"APP"},
         ...(hr?[{key:"experience",href:"/hr/experience/",label:"EXPERIENCE"}]:[]),
-        {key:"journal",href:journal,label:"THE JOURNAL / TALKS"}
+        {key:"journal",href:journal,label:"THE JOURNAL / TALKS"},
+        {key:"next",href:"/next/",label:"NEXT",description:hr?"NEXT – za djecu, mlade i roditelje":"NEXT – for children, teens and parents (Croatian)"}
     ];
     const aboutItem={key:"about",href:about,label:hr?"O MOVE&TRY":"ABOUT MOVE&TRY"};
     function keyOf(a){
@@ -852,6 +853,7 @@ loadLatestUpdate();
         if(label==="EN"||label==="HR")return "";
         let u;try{u=new URL(a.getAttribute("href")||"",location.href);}catch{return "";}
         if(u.origin!==location.origin)return "";
+        if(/^\/next(?:\/index\.html|\/)?$/.test(u.pathname))return "next";
         if(u.hash==="#find-your-try"||label==="OTKRIJ"||label==="DISCOVER")return "discover";
         if(u.hash==="#be-part-of-it"||label==="BUDI DIO PRIČE"||label==="BE PART OF IT")return "contribute";
         if(u.hash==="#where-to-try"||/^(\/hr)?\/where-to-try\.html$/.test(u.pathname))return "where";
@@ -861,9 +863,18 @@ loadLatestUpdate();
         if(/^(\/hr)?\/(?:behind|about)-move-and-try\.html$/.test(u.pathname))return "about";
         return "";
     }
-    function apply(a,item){
+    function apply(a,item,isMobile=false){
         a.href=item.href;
         a.textContent=item.label;
+        if(item.key==="next"){
+            a.setAttribute("hreflang","hr");a.setAttribute("aria-label",item.description);a.title=item.description;
+            if(isMobile){
+                const sub=document.createElement("small");
+                sub.textContent=hr?"Za djecu, mlade i roditelje":"For children, teens and parents · Croatian";
+                sub.style.cssText="display:block;font-size:12px;font-weight:500;letter-spacing:0;margin-top:4px";
+                a.append(sub);
+            }
+        }
         a.classList.remove("nav-active");
         a.removeAttribute("aria-current");
         if((item.key==="journal"&&(page===journal||page.startsWith(prefix+"journal/")))||
@@ -884,13 +895,26 @@ loadLatestUpdate();
             const matches=links.filter(a=>keyOf(a)===item.key);
             const a=matches[0]||document.createElement("a");
             matches.slice(1).forEach(n=>n.remove());
-            fragment.append(apply(a,item));
+            fragment.append(apply(a,item,isMobile));
         }
         links.filter(a=>keyOf(a)&&!desired.some(i=>i.key===keyOf(a))).forEach(a=>a.remove());
         nav.insertBefore(fragment,nav.firstChild);
     }
     sync(document.querySelector(".site-header .desktop-nav"),false);
     sync(document.querySelector(".mobile-menu nav"),true);
+    // NEXT remains discoverable on all standard MOVE&TRY pages.
+    const footer=document.querySelector(".site-footer");
+    const isMoveTryNav=Array.from(document.querySelectorAll(".site-header .desktop-nav a[href]")).some(a=>keyOf(a)==="journal");
+    if(footer&&isMoveTryNav&&!footer.querySelector('a[href="/next/"]')){
+        const row=document.createElement("p");
+        row.className="footer-next";
+        const a=document.createElement("a");
+        a.href="/next/";a.hreflang="hr";a.textContent=hr?"NEXT – Za djecu, mlade i roditelje":"NEXT – for children, teens and parents (Croatian)";
+        row.append(a);
+        const tagline=footer.querySelector(".footer-tagline");
+        if(tagline)tagline.after(row);else footer.append(row);
+    }
+
     const actions=document.querySelector(".site-header .header-actions");
     if(actions){
         const matches=Array.from(actions.querySelectorAll("a[href]")).filter(a=>keyOf(a)==="about");
