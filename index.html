@@ -694,6 +694,7 @@
   <link rel="stylesheet" href="/consent.css">
 <link rel="stylesheet" href="/workshops.css">
 <link rel="stylesheet" href="/calendar/entry.css?v=3">
+  <link rel="stylesheet" href="/pulse/entry.css?v=1">
 </head>
 
 <body>
@@ -1043,40 +1044,20 @@
     </div>
   </section>
 
-  <section class="suggest">
-    <p class="section-label">YOUR TURN</p>
-    <h2>WHAT SHOULD WE TRY NEXT?</h2>
-
-    <p class="suggest-intro">
-      Is there something you've been thinking about trying?<br>
-      Something you're curious about but haven't taken the first step yet?
-      <br><br>
-      <strong>Tell us.</strong><br>
-      Your idea might become our next TRY.
-    </p>
-
-    <form id="try-form">
-      <input
-        type="text"
-        aria-label="What would you like to try?"
-        id="try-input"
-        name="try"
-        placeholder="I'd love to try..."
-        required
-      >
-      <button type="submit">SEND →</button>
-    </form>
-
-    <p id="suggestion-message" role="status" aria-live="polite"></p>
-
-    <p class="suggest-note">
-      You suggest. We explore.
-      Together, we build Move & Try.
-    </p>
-
-    <p class="privacy-note">
-      We don't ask for your name or email.
-    </p>
+  <section class="pulse-home" id="pulse" aria-labelledby="pulse-home-title">
+    <div class="pulse-home-inner">
+      <div class="pulse-home-brand" aria-label="MOVE&amp;TRY Pulse">
+        <span class="pulse-home-kicker">MOVE&amp;TRY</span>
+        <span class="pulse-home-word">PULSE</span>
+        <div class="pulse-home-signal" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="pulse-home-content">
+        <h2 id="pulse-home-title">Future experiences begin with your curiosity.</h2>
+        <p>What would you like to try? Where? When? What's missing?</p>
+        <p>Your interest helps us identify opportunities for new experiences.</p>
+        <a class="pulse-home-cta" href="/pulse/">Share your interest <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </section>
 
   <footer class="site-footer">
