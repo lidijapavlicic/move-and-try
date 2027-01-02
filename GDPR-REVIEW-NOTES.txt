@@ -97,3 +97,9 @@ templates/experiences-template.html
 templates/experience-template.html
 templates/try-template.html
 templates/topic-template.html
+
+
+2027-01-02 – staged development update (not yet in production):
+- Experience submissions move from Formspree to private Supabase intake; both language forms are staged without public writes.
+- Pulse replaces public activity suggestion forms; individual signals remain private.
+- Earlier Formspree references above describe the previous review. Confirm launch retention periods and anti-abuse controls before enabling public writes; confirm the old provider no longer receives submissions after deployment.

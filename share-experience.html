@@ -247,144 +247,22 @@
             LET'S START.
         </h2>
 
-        <form
-            id="experience-form"
-            action="https://formspree.io/f/mppwjdan"
-            method="POST"
-        >
-
-
-            <!-- 01 -->
-
-            <div class="share-question">
-
-                <label for="experience-activity">
-                    <span>01</span>
-                    WHAT DID YOU TRY?
-                </label>
-
-                <p>
-                    Running, pottery, therapy, climbing, learning Italian...
-                    whatever you tried.
-                </p>
-
-                <input
-                    type="text"
-                    id="experience-activity"
-                    name="activity"
-                    placeholder="I tried..."
-                    required
-                >
-
-            </div>
-
-
-            <!-- 02 -->
-
-            <div class="share-question">
-
-                <label for="experience-why">
-                    <span>02</span>
-                    WHY DID YOU TRY IT?
-                </label>
-
-                <p>
-                    What made you curious enough to give it a go?
-                </p>
-
-                <textarea
-                    id="experience-why"
-                    name="why"
-                    rows="5"
-                    placeholder="It started when..."
-                    required
-                ></textarea>
-
-            </div>
-
-
-            <!-- 03 -->
-
-            <div class="share-question">
-
-                <label for="experience-first">
-                    <span>03</span>
-                    WHAT WAS YOUR FIRST TRY ACTUALLY LIKE?
-                </label>
-
-                <p>
-                    What surprised you? What was difficult, fun, awkward
-                    or completely different from what you expected?
-                </p>
-
-                <textarea
-                    id="experience-first"
-                    name="first_try"
-                    rows="7"
-                    placeholder="The first time..."
-                    required
-                ></textarea>
-
-            </div>
-
-
-            <!-- 04 -->
-
-            <div class="share-question">
-
-                <label for="experience-after">
-                    <span>04</span>
-                    WHAT HAPPENED AFTERWARDS?
-                </label>
-
-                <p>
-                    Did you continue? Stop? Come back later?
-                    Was one try enough?
-                </p>
-
-                <textarea
-                    id="experience-after"
-                    name="afterwards"
-                    rows="6"
-                    placeholder="After that..."
-                    required
-                ></textarea>
-
-            </div>
-
-
-            <!-- 05 -->
-
-            <div class="share-question">
-
-                <label for="experience-advice">
-                    <span>05</span>
-                    WHAT WOULD YOU TELL SOMEONE THINKING ABOUT TRYING IT?
-                </label>
-
-                <p>
-                    Not expert advice. Just what you wish someone had told you.
-                </p>
-
-                <textarea
-                    id="experience-advice"
-                    name="advice"
-                    rows="6"
-                    placeholder="I'd tell them..."
-                    required
-                ></textarea>
-
-            </div>
-
-
-            <!-- =========================
-                 VERDICT
-            ========================= -->
-
-            <fieldset class="share-verdict">
+        <form id="experience-submission-form" method="post" autocomplete="off">
+            <fieldset id="experience-fields" disabled style="border:0;padding:0;margin:0;min-width:0">
+                <div class="share-question">
+                    <label for="experience-activity">WHAT DID YOU TRY?</label>
+                    <input type="text" id="experience-activity" name="activity" minlength="2" maxlength="100" placeholder="E.g. climbing, pottery, dance..." required>
+                </div>
+                <div class="share-question">
+                    <label for="experience-story">TELL US ABOUT YOUR EXPERIENCE</label>
+                    <p>What inspired you, what was it like, and what would you tell someone who wants to try it?</p>
+                    <textarea id="experience-story" name="experience" rows="8" minlength="10" maxlength="2500" required aria-describedby="experience-guidance"></textarea>
+                    <p id="experience-guidance">Up to 2,500 characters. Please do not include health information, other sensitive personal data or other people's personal details.</p>
+                </div>
+                <fieldset class="share-verdict">
 
                 <legend>
-                    YOUR VERDICT
+                    YOUR VERDICT (optional)
                 </legend>
 
                 <p>
@@ -399,7 +277,6 @@
                             type="radio"
                             name="verdict"
                             value="loved"
-                            required
                         >
 
                         <span>❤️</span>
@@ -439,7 +316,7 @@
                         <span>😂</span>
 
                         <strong>
-                            I HATED IT
+                            NOT FOR ME
                         </strong>
 
                     </label>
@@ -447,93 +324,21 @@
                 </div>
 
             </fieldset>
-
-
-            <!-- =========================
-                 ABOUT YOU
-            ========================= -->
-
-            <div class="share-person">
-
-                <p class="section-label">
-                    ABOUT YOU
-                </p>
-
-                <h2>
-                    HOW SHOULD WE CREDIT YOU?
-                </h2>
-
-                <label for="experience-name">
-                    Name or nickname
-                </label>
-
-                <input
-                    type="text"
-                    id="experience-name"
-                    name="name"
-                    placeholder="How you'd like your name to appear"
-                    required
-                >
-
-                <label for="experience-email">
-                    Email
-                </label>
-
-                <input
-                    type="email"
-                    id="experience-email"
-                    name="email"
-                    placeholder="you@example.com"
-                    required
-                >
-
-                <p class="share-privacy">
-                    Your email is for contact only. It won't be published.
-                </p>
-
-            </div>
-
-
-            <!-- =========================
-                 WHAT HAPPENS NEXT
-            ========================= -->
-
-            <div class="share-next">
-
-                <p class="section-label">
-                    WHAT HAPPENS NEXT?
-                </p>
-
-                <p>
-                    We'll read your submission before anything is published.
-                    We may lightly edit it for clarity, length and Move & Try style,
-                    but we won't change the meaning of your experience.
-                </p>
-
-                <p>
-                    Submitting an experience doesn't guarantee publication.
-                    If we'd like to publish your story, we'll contact you first.
-                </p>
-
-            </div>
-
-
-            <!-- =========================
-                 SUBMIT
-            ========================= -->
-
-            <button
-                type="submit"
-                class="share-submit"
-            >
-                SHARE MY EXPERIENCE →
-            </button>
-
-            <p
-                class="share-form-status"
-                id="experience-form-status"
-            ></p>
-
+                <div class="share-person">
+                    <label for="experience-name">Name or nickname (optional)</label>
+                    <input type="text" id="experience-name" name="display_name" maxlength="80">
+                    <label for="experience-email">Email (optional)</label>
+                    <input type="email" id="experience-email" name="contact_email" maxlength="254">
+                    <p class="share-privacy">Your email is only for follow-up about this submission and will not be published.</p>
+                </div>
+                <div class="share-next">
+                    <p>We review your experience before any publication. Nothing is published automatically or without separate agreement from you. If we cannot contact you, your submission remains unpublished.</p>
+                    <p><label style="display:flex;align-items:flex-start;gap:12px;line-height:1.55"><input type="checkbox" name="adult_confirmed" required style="width:18px;height:18px;flex-shrink:0;margin-top:3px;appearance:auto"> <span>I am at least 18 years old and want to submit my experience for review.</span></label></p>
+                    <p><a href="/privacy-policy.html">Privacy policy</a></p>
+                </div>
+                <button type="submit" class="share-submit">SHARE MY EXPERIENCE →</button>
+            </fieldset>
+            <p class="share-form-status" id="experience-form-status" role="status" aria-live="polite">Loading form. JavaScript is required to submit.</p>
         </form>
 
     </section>
@@ -547,6 +352,7 @@
 
 <script src="script.js"></script>
 
+  <script src="/experience-submit.js?v=1" defer></script>
   <script src="/consent.js" defer></script>
 
 <!-- MOVE&TRY PWA NAVIGATION -->

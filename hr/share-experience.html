@@ -247,144 +247,22 @@
             KRENIMO.
         </h2>
 
-        <form
-            id="experience-form"
-            action="https://formspree.io/f/mppwjdan"
-            method="POST"
-        >
-
-
-            <!-- 01 -->
-
-            <div class="share-question">
-
-                <label for="experience-activity">
-                    <span>01</span>
-                    ŠTO SI PROBAO?
-                </label>
-
-                <p>
-                    Trčanje, lončarstvo, terapiju, penjanje, učenje talijanskog...
-                    bilo što što si probao.
-                </p>
-
-                <input
-                    type="text"
-                    id="experience-activity"
-                    name="activity"
-                    placeholder="Probao sam..."
-                    required
-                >
-
-            </div>
-
-
-            <!-- 02 -->
-
-            <div class="share-question">
-
-                <label for="experience-why">
-                    <span>02</span>
-                    ZAŠTO SI TO PROBAO?
-                </label>
-
-                <p>
-                    Što te dovoljno zainteresiralo da odlučiš pokušati?
-                </p>
-
-                <textarea
-                    id="experience-why"
-                    name="why"
-                    rows="5"
-                    placeholder="Počelo je kada..."
-                    required
-                ></textarea>
-
-            </div>
-
-
-            <!-- 03 -->
-
-            <div class="share-question">
-
-                <label for="experience-first">
-                    <span>03</span>
-                    KAKO JE STVARNO IZGLEDAO TVOJ PRVI POKUŠAJ?
-                </label>
-
-                <p>
-                    Što te iznenadilo? Što je bilo teško, zabavno,
-                    neugodno ili potpuno drugačije od onoga što si očekivao?
-                </p>
-
-                <textarea
-                    id="experience-first"
-                    name="first_try"
-                    rows="7"
-                    placeholder="Prvi put..."
-                    required
-                ></textarea>
-
-            </div>
-
-
-            <!-- 04 -->
-
-            <div class="share-question">
-
-                <label for="experience-after">
-                    <span>04</span>
-                    ŠTO SE DOGODILO POSLIJE?
-                </label>
-
-                <p>
-                    Jesi li nastavio? Odustao? Vratio se kasnije?
-                    Je li jedan pokušaj bio dovoljan?
-                </p>
-
-                <textarea
-                    id="experience-after"
-                    name="afterwards"
-                    rows="6"
-                    placeholder="Nakon toga..."
-                    required
-                ></textarea>
-
-            </div>
-
-
-            <!-- 05 -->
-
-            <div class="share-question">
-
-                <label for="experience-advice">
-                    <span>05</span>
-                    ŠTO BI REKAO NEKOME TKO RAZMIŠLJA O TOME DA PROBA?
-                </label>
-
-                <p>
-                    Ne stručni savjet. Samo ono što bi volio da je netko rekao tebi.
-                </p>
-
-                <textarea
-                    id="experience-advice"
-                    name="advice"
-                    rows="6"
-                    placeholder="Rekao bih..."
-                    required
-                ></textarea>
-
-            </div>
-
-
-            <!-- =========================
-                 VERDICT
-            ========================= -->
-
-            <fieldset class="share-verdict">
+        <form id="experience-submission-form" method="post" autocomplete="off">
+            <fieldset id="experience-fields" disabled style="border:0;padding:0;margin:0;min-width:0">
+                <div class="share-question">
+                    <label for="experience-activity">ŠTO SI PROBAO/LA?</label>
+                    <input type="text" id="experience-activity" name="activity" minlength="2" maxlength="100" placeholder="Npr. penjanje, keramika, ples..." required>
+                </div>
+                <div class="share-question">
+                    <label for="experience-story">ISPRIČAJ NAM SVOJE ISKUSTVO</label>
+                    <p>Što te potaknulo, kako je izgledalo i što bi poručio/la nekome tko tek želi pokušati?</p>
+                    <textarea id="experience-story" name="experience" rows="8" minlength="10" maxlength="2500" required aria-describedby="experience-guidance"></textarea>
+                    <p id="experience-guidance">Najviše 2500 znakova. Nemoj unositi podatke o zdravlju, druge osjetljive osobne podatke ni osobne podatke drugih ljudi.</p>
+                </div>
+                <fieldset class="share-verdict">
 
                 <legend>
-                    TVOJA PRESUDA
+                    TVOJ DOJAM (neobavezno)
                 </legend>
 
                 <p>
@@ -399,7 +277,6 @@
                             type="radio"
                             name="verdict"
                             value="loved"
-                            required
                         >
 
                         <span>❤️</span>
@@ -447,94 +324,21 @@
                 </div>
 
             </fieldset>
-
-
-            <!-- =========================
-                 ABOUT YOU
-            ========================= -->
-
-            <div class="share-person">
-
-                <p class="section-label">
-                    O TEBI
-                </p>
-
-                <h2>
-                    KAKO DA TE POTPIŠEMO?
-                </h2>
-
-                <label for="experience-name">
-                    Ime ili nadimak
-                </label>
-
-                <input
-                    type="text"
-                    id="experience-name"
-                    name="name"
-                    placeholder="Kako želiš da tvoje ime bude prikazano"
-                    required
-                >
-
-                <label for="experience-email">
-                    Email
-                </label>
-
-                <input
-                    type="email"
-                    id="experience-email"
-                    name="email"
-                    placeholder="ti@example.com"
-                    required
-                >
-
-                <p class="share-privacy">
-                    Tvoj email koristit ćemo samo za kontakt.
-                    Neće biti javno objavljen.
-                </p>
-
-            </div>
-
-
-            <!-- =========================
-                 WHAT HAPPENS NEXT
-            ========================= -->
-
-            <div class="share-next">
-
-                <p class="section-label">
-                    ŠTO SE DOGAĐA DALJE?
-                </p>
-
-                <p>
-                    Pročitat ćemo tvoje iskustvo prije nego što bilo što objavimo.
-                    Možemo ga blago urediti radi jasnoće, duljine i Move & Try stila,
-                    ali nećemo mijenjati značenje tvog iskustva.
-                </p>
-
-                <p>
-                    Slanje iskustva ne znači automatski da će ono biti objavljeno.
-                    Ako ga budemo željeli objaviti, prvo ćemo ti se javiti.
-                </p>
-
-            </div>
-
-
-            <!-- =========================
-                 SUBMIT
-            ========================= -->
-
-            <button
-                type="submit"
-                class="share-submit"
-            >
-                PODIJELI SVOJE ISKUSTVO →
-            </button>
-
-            <p
-                class="share-form-status"
-                id="experience-form-status"
-            ></p>
-
+                <div class="share-person">
+                    <label for="experience-name">Ime ili nadimak (neobavezno)</label>
+                    <input type="text" id="experience-name" name="display_name" maxlength="80">
+                    <label for="experience-email">E-mail (neobavezno)</label>
+                    <input type="email" id="experience-email" name="contact_email" maxlength="254">
+                    <p class="share-privacy">E-mail služi samo za kontakt u vezi s ovim iskustvom i neće biti javno objavljen.</p>
+                </div>
+                <div class="share-next">
+                    <p>Tvoje iskustvo pregledat ćemo prije bilo kakve objave. Ništa se ne objavljuje automatski ni bez zasebnog dogovora s tobom. Bez mogućnosti kontakta, iskustvo ostaje neobjavljeno.</p>
+                    <p><label style="display:flex;align-items:flex-start;gap:12px;line-height:1.55"><input type="checkbox" name="adult_confirmed" required style="width:18px;height:18px;flex-shrink:0;margin-top:3px;appearance:auto"> <span>Imam najmanje 18 godina i želim poslati svoje iskustvo na pregled.</span></label></p>
+                    <p><a href="/hr/privacy-policy.html">Politika privatnosti</a></p>
+                </div>
+                <button type="submit" class="share-submit">PODIJELI SVOJE ISKUSTVO →</button>
+            </fieldset>
+            <p class="share-form-status" id="experience-form-status" role="status" aria-live="polite">Obrazac se učitava. Za slanje je potreban JavaScript.</p>
         </form>
 
     </section>
@@ -548,6 +352,7 @@
 
 <script src="../script.js"></script>
 
+  <script src="/experience-submit.js?v=1" defer></script>
   <script src="/consent.js" defer></script>
 
 <!-- MOVE&TRY PWA NAVIGATION -->
